@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Decentralized Land Registry</title>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-gray-100 font-sans">
+    <div class="container mx-auto py-10 px-4">
+        <h1 class="text-3xl font-bold text-center mb-8">Decentralized Land Registry</h1>
+
+        <!-- Connect Wallet -->
+        <div class="text-center mb-6">
+            <button id="connectWallet" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Connect
+                Wallet</button>
+            <p id="walletAddress" class="mt-2 text-gray-600"></p>
+        </div>
+
+        <!-- Register Land -->
+        <div class="bg-white shadow rounded-lg p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Register Land</h2>
+            <form id="registerForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" id="plotNumber" placeholder="Plot Number" class="border p-2 rounded" required />
+                    <input type="text" id="area" placeholder="Area" class="border p-2 rounded" required />
+                    <input type="text" id="district" placeholder="District" class="border p-2 rounded" required />
+                    <input type="text" id="city" placeholder="City" class="border p-2 rounded" required />
+                    <input type="text" id="state" placeholder="State" class="border p-2 rounded" required />
+                    <input type="number" id="areaSqYd" placeholder="Area (Sq Yd)" class="border p-2 rounded" required />
+                </div>
+                <button type="submit" class="mt-4 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Register
+                    Land</button>
+            </form>
+        </div>
+
+        <!-- Verify Land Ownership -->
+        <div class="bg-white shadow rounded-lg p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Verify Land Ownership</h2>
+            <form id="verifyForm">
+                <input type="number" id="verifyLandId" placeholder="Land ID" class="border p-2 rounded w-full"
+                    required />
+                <button type="submit"
+                    class="mt-2 bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">Verify</button>
+            </form>
+            <div id="verifyResult" class="mt-4 text-gray-800 whitespace-pre-line"></div>
+        </div>
+
+        <!-- Show My Lands -->
+        <div class="bg-white shadow rounded-lg p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">My Lands</h2>
+            <button id="loadMyLands" class="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600">Load My
+                Lands</button>
+            <ul id="myLandsList" class="mt-4 text-gray-700 list-disc list-inside"></ul>
+        </div>
+
+        <!-- Explore All Lands -->
+        <div class="bg-white shadow rounded-lg p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Explore All Lands</h2>
+            <button id="exploreLands"
+                class="bg-indigo-500 text-white px-4 py-2 rounded hover:bg-indigo-600">Explore</button>
+            <ul id="allLandsList" class="mt-4 text-gray-700 list-disc list-inside"></ul>
+        </div>
+        <!-- Put Land For Sale -->
+        <div class="bg-white shadow rounded-lg p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Put Land For Sale</h2>
+            <form id="putForSaleForm">
+                <input type="number" id="saleLandId" placeholder="Land ID" class="border p-2 rounded w-full" required />
+                <button type="submit" class="mt-2 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Put For
+                    Sale</button>
+            </form>
+        </div>
+
+
+        <!-- Request Land Transfer -->
+        <div class="bg-white shadow rounded-lg p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Request Land Transfer</h2>
+            <form id="requestTransferForm">
+                <input type="number" id="requestLandId" placeholder="Land ID" class="border p-2 rounded w-full"
+                    required />
+                <button type="submit" class="mt-2 bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Request
+                    Transfer</button>
+            </form>
+        </div>
+
+        <!-- Approve Pending Transfers -->
+        <div class="bg-white shadow rounded-lg p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">Approve Transfers</h2>
+            <button id="loadPendingTransfers" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-teal-600">Load
+                Pending Requests</button>
+            <ul id="pendingList" class="mt-4 text-gray-700 list-disc list-inside"></ul>
+        </div>
+    </div>
+
+
+    <script type="module" src="./web3/app.js"></script>
+
+</body>
+
+</html>

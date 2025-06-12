@@ -1,6 +1,6 @@
 // contract-config.js
 
-const contractAddress = "0x66Ba1414Dfbf1f5a1fde11E44C00DCd7f35A04ff";
+const contractAddress = "0x6527e40B91A8AC58e58A52ad4e27BCd8A9f5f385";
 
 const contractABI = [
     {
@@ -175,7 +175,8 @@ const contractABI = [
             }
         ],
         "stateMutability": "view",
-        "type": "function"
+        "type": "function",
+        "constant": true
     },
     {
         "inputs": [
@@ -204,7 +205,8 @@ const contractABI = [
             }
         ],
         "stateMutability": "view",
-        "type": "function"
+        "type": "function",
+        "constant": true
     },
     {
         "inputs": [
@@ -268,7 +270,8 @@ const contractABI = [
             }
         ],
         "stateMutability": "view",
-        "type": "function"
+        "type": "function",
+        "constant": true
     },
     {
         "inputs": [
@@ -292,7 +295,8 @@ const contractABI = [
             }
         ],
         "stateMutability": "view",
-        "type": "function"
+        "type": "function",
+        "constant": true
     },
     {
         "inputs": [
@@ -431,7 +435,8 @@ const contractABI = [
             }
         ],
         "stateMutability": "view",
-        "type": "function"
+        "type": "function",
+        "constant": true
     },
     {
         "inputs": [
@@ -450,7 +455,8 @@ const contractABI = [
             }
         ],
         "stateMutability": "view",
-        "type": "function"
+        "type": "function",
+        "constant": true
     },
     {
         "inputs": [
@@ -469,7 +475,8 @@ const contractABI = [
             }
         ],
         "stateMutability": "view",
-        "type": "function"
+        "type": "function",
+        "constant": true
     },
     {
         "inputs": [],
@@ -534,7 +541,8 @@ const contractABI = [
             }
         ],
         "stateMutability": "view",
-        "type": "function"
+        "type": "function",
+        "constant": true
     },
     {
         "inputs": [
@@ -565,7 +573,8 @@ const contractABI = [
             }
         ],
         "stateMutability": "view",
-        "type": "function"
+        "type": "function",
+        "constant": true
     }
 ]
     ;

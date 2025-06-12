@@ -67,6 +67,7 @@ document.getElementById('loadMyLands').addEventListener('click', async () => {
         const li = document.createElement('li');
         li.innerText = `ID: ${id}, Plot: ${land[0]}, City: ${land[3]}, Owner: ${land[6]}`;
         myLandsList.appendChild(li);
+        console.log('working');
     }
 });
 

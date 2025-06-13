@@ -8,7 +8,20 @@ document.getElementById("exploreLands").addEventListener("click", async () => {
     allLandsList.innerHTML = "";
 
     if (allLands.length === 0) {
-      allLandsList.innerHTML = `<p class="text-center text-gray-500 col-span-full">No lands found on the platform.</p>`;
+      allLandsList.innerHTML = `
+      <div class="col-span-full flex items-center justify-center mt-6 px-4">
+        <div class="bg-blue-50 border border-blue-200 text-blue-800 px-6 py-5 rounded-xl shadow-md text-center w-full max-w-xl">
+          <div class="flex flex-col items-center justify-center mb-2">
+            <div class="bg-blue-100 border border-blue-300 rounded-full p-2">
+              <svg class="h-6 w-6 text-blue-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 5a7 7 0 110 14 7 7 0 010-14z" />
+              </svg>
+            </div>
+            <span class="text-base font-semibold mt-2">No Lands Found</span>
+          </div>
+          <p class="text-sm sm:text-base">There are currently no lands registered on the platform.</p>
+        </div>
+      </div>`
       return;
     }
 

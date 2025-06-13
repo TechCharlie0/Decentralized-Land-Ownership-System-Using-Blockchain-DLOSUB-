@@ -152,7 +152,6 @@ nav {
 }
 
 .navbar .nav-links>ul>li:last-child:hover {
-    background-color: #123962;
     background-color: #F78B02;
     cursor: pointer;
 }

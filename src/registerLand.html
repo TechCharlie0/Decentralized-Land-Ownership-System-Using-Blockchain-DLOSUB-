@@ -174,14 +174,14 @@
     <!-- Main Content -->
     <main class="pt-32 sm:ml-64 px-4">
         <div class="container mx-auto py-10 px-4 max-w-5xl">
-            <h1 class="text-3xl sm:text-4xl font-bold text-center mb-10 text-gray-800 leading-snug">
-                Add new land records to the <span class="text-blue-600">blockchain registry</span>
+            <h1 class="text-3xl sm:text-4xl font-bold text-center mb-10 text-orange-600 leading-snug">
+                Add new land records to the blockchain registry
             </h1>
 
             <!-- Connect Wallet -->
             <div class="text-center mb-10">
                 <button id="connectWallet"
-                    class="bg-blue-600 text-white px-6 py-2 rounded-lg shadow-lg hover:bg-blue-700 transition duration-300">
+                    class="bg-orange-500 text-white px-6 py-2 rounded-lg shadow-lg hover:bg-orange-600 transition duration-300">
                     Connect Wallet
                 </button>
                 <div id="walletAddress"
@@ -192,7 +192,9 @@
 
             <!-- Register Land -->
             <div class="bg-white shadow-xl rounded-2xl p-6 sm:p-10 mb-10 border border-gray-100">
-                <h2 class="text-xl sm:text-2xl font-semibold mb-6 text-gray-700 border-b pb-2">Register Land</h2>
+                <h2 class="text-xl sm:text-2xl font-semibold mb-6 text-gray-700 border-b pb-2">
+                    Register Land
+                </h2>
                 <form id="registerForm">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <input type="text" id="plotNumber" placeholder="Plot Number"
@@ -216,14 +218,16 @@
                     </div>
                     <div class="text-right mt-8">
                         <button type="submit"
-                            class="bg-green-600 text-white px-6 py-3 rounded-lg shadow-md hover:bg-green-700 transition duration-300">
+                            class="text-black font-medium border-2 border-orange-500 px-6 py-3 rounded-lg shadow-md hover:bg-orange-500 transition duration-300 hover:text-white">
                             Register Land
                         </button>
                     </div>
                 </form>
+
+                <div id="error">
+                </div>
             </div>
         </div>
-
 
         <!--  White Bitcoin Watermarks -->
         <div class="absolute inset-0 pointer-events-none z-0">
@@ -261,7 +265,6 @@
             </svg>
         </div>
         <!--  White Bitcoin Watermarks end -->
-
     </main>
     <script type="module" src="./web3/registerLand.js"></script>
 </body>

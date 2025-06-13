@@ -174,14 +174,14 @@
     <!-- Main Content -->
     <main class="pt-32 sm:ml-64 px-4">
         <div class="container mx-auto py-10 px-4 max-w-4xl">
-            <h1 class="text-3xl sm:text-4xl font-bold text-center mb-10 text-gray-800 leading-snug">
-                Decentralized Land Registry
+            <h1 class="text-3xl sm:text-4xl font-bold text-center mb-10 text-orange-600 leading-snug">
+                Browse all publicly listed lands on the platform
             </h1>
 
             <!-- Connect Wallet -->
             <div class="text-center mb-8">
                 <button id="connectWallet"
-                    class="bg-blue-600 text-white px-6 py-2 rounded-lg shadow hover:bg-blue-700 transition duration-300">
+                    class="bg-orange-500 text-white px-6 py-2 rounded-lg shadow-lg hover:bg-orange-600 transition duration-300">
                     Connect Wallet
                 </button>
                 <p id="walletAddress"
@@ -192,12 +192,20 @@
             <!-- Explore All Lands -->
             <div class="bg-white shadow rounded-lg p-6 mb-6 border border-gray-100 sm:p-8">
                 <h2 class="text-xl sm:text-2xl font-semibold mb-6 text-gray-700 border-b pb-2">
-                    Browse all publicly listed lands on the platform </h2>
+                    Explore All Lands
+
+                </h2>
                 <button id="exploreLands"
                     class="bg-indigo-500 text-white px-6 py-2 rounded-lg shadow hover:bg-indigo-600 transition duration-300">
                     Explore
                 </button>
-                <ul id="allLandsList" class="mt-4 text-gray-700 list-disc list-inside max-w-full"></ul>
+
+
+                <div id="allLandsList" class="mt-6 grid sm:grid-cols-2 md:grid-cols-2 gap-6">
+                    <!-- Dynamic land cards will be inserted here -->
+
+                </div>
+
             </div>
         </div>
 

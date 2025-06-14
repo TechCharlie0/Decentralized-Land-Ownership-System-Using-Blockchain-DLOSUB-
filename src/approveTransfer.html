@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Customer Admin | Dashboard</title>
 
+    <!-- web3 js -->
     <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
 
     <!-- Tailwind + Flowbite -->
@@ -17,7 +18,7 @@
 </head>
 
 <body class="bg-gray-100">
-    <!-- Navbar -->
+    <!-- Navbar Start -->
     <nav class="fixed top-0 z-50 w-full bg-white border-b border-gray-200 shadow">
         <!-- header  -->
         <header>
@@ -95,6 +96,8 @@
             </div>
         </div>
     </nav>
+    <!-- Navbar End -->
+
 
     <!-- Sidebar -->
     <aside id="sidebar"
@@ -171,8 +174,10 @@
         </div>
     </aside>
 
-    <!-- Main Content -->
+    <!-- Main Content Start -->
     <main class="pt-32 sm:ml-64 px-4">
+
+        <!-- Heading With Theme Start -->
         <div class="container mx-auto py-10 px-4 max-w-5xl">
             <!-- Section Header: MetaMask Themed -->
             <div
@@ -194,7 +199,7 @@
             </div>
 
 
-            <!-- Connect Wallet -->
+            <!-- Connect Wallet Start -->
             <div class="text-center mb-8">
                 <button id="connectWallet"
                     class="bg-orange-500 text-white px-6 py-2 rounded-lg shadow-lg hover:bg-orange-600 transition duration-300">
@@ -204,6 +209,8 @@
                     class="mt-3 inline-block bg-gray-100 text-gray-700 text-sm sm:text-base rounded px-4 py-2 shadow-inner max-w-full break-words border border-gray-300">
                 </p>
             </div>
+            <!-- Connect Wallet End -->
+
 
             <!-- Approve Pending Transfers -->
             <div class="bg-white shadow rounded-lg p-6 mb-6 border border-gray-100 sm:p-8">
@@ -222,10 +229,14 @@
 
                 </div>
             </div>
+            <!-- Approve Pending Transfers End -->
+
         </div>
+        <!-- Heading With Theme End -->
 
 
-        <!--  White Bitcoin Watermarks -->
+
+        <!--  White Bitcoin Watermarks Start -->
         <div class="absolute inset-0 pointer-events-none z-0">
             <!-- Top Left -->
             <svg class="absolute top-[26rem] left-[22rem] w-16 h-16 opacity-50" xmlns="http://www.w3.org/2000/svg"
@@ -260,7 +271,7 @@
                     fill="#ffffff" />
             </svg>
         </div>
-        <!--  White Bitcoin Watermarks end -->
+        <!--  White Bitcoin Watermarks End -->
 
     </main>
     <script type="module" src="./web3/approveTransfer.js"></script>

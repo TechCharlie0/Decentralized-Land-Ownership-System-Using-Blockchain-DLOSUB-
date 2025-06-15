@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@3"></script> -->
@@ -45,9 +46,9 @@
             <div class="nav-links">
                 <ul>
                     <li><a href="./howItswork.html">How It Works </a></li>
-                    <li><a href="../index.html">Home</a></li>
-                    <li class="new-course"><a href="./about.html">About us</a></li>
-                    <li><a href="./contact.html">Contact Us</a></li>
+                    <li><a class="hov-line" href="../index.html">Home</a></li>
+                    <li><a class="hov-line" href="./about.html">About us</a></li>
+                    <li><a class="hov-line" href="./contact.html">Contact Us</a></li>
 
                     <li><a href="./login.html">Log in</a></li>
                 </ul>
@@ -71,6 +72,7 @@
     <!-- NAVBAR  CONTAINER END -->
 
     <main>
+        <!--  step dlosub  -->
         <section class="max-w-6xl mx-auto px-4 py-16">
             <!-- Step Section -->
             <div class="text-center mb-12">
@@ -83,7 +85,7 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
+            <div id="step" class=" grid grid-cols-1 md:grid-cols-4 gap-6 mb-16">
                 <div class="bg-white shadow rounded-lg p-6 text-center border-t-4 border-[#F78B02]">
                     <i class="fas fa-user-plus text-4xl text-[#F78B02] mb-4"></i>
                     <h3 class="text-lg font-semibold text-[#F78B02]">
@@ -198,6 +200,7 @@
             </div>
         </section>
 
+        <!-- How It Works -->
         <section class="bg-gray-100 py-20 px-4">
             <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
                 <!-- Illustration Image -->
@@ -397,15 +400,9 @@
             </div>
         </div>
 
-
-
-
-
-
     </main>
 
     <!-- FOOTER START  -->
-    <!-- footer  -->
     <footer>
         <div class="footer-col">
             <div class="footer-col1">
@@ -477,8 +474,27 @@
     </footer>
 
     <!-- FOOTER CONTAINER END  -->
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+        integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="./assets/js/navbar.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const cards = document.querySelectorAll("#step > div");
+
+            gsap.from(cards, {
+                opacity: 0,
+                y: -400,
+                scale: 0.5,
+                rotateY: 360,
+                duration: 3,
+                stagger: 1,
+                ease: "back.out(1.7)"
+
+            });
+        });
+    </script>
 </body>
 
 </html>

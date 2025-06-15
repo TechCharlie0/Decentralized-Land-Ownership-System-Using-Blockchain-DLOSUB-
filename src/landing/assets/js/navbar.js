@@ -14,6 +14,19 @@ logoLink.addEventListener("click", () => {
     window.location.href = "/src/index.html";
 });
 
+
+// password visibility
+function togglePasswordVisibility() {
+    const passwordInput = document.getElementById("passwordInput");
+    const showPasswordToggle = document.getElementById("showPasswordToggle");
+
+    if (showPasswordToggle.checked) {
+        passwordInput.type = "text";
+    } else {
+        passwordInput.type = "password";
+    }
+}
+
 //crad tilt
 VanillaTilt.init(document.querySelectorAll(".card"), {
     max: 30,
@@ -93,3 +106,8 @@ document.addEventListener("DOMContentLoaded", () => {
         yoyo: true,
     });
 });
+
+
+// logout of user 
+
+

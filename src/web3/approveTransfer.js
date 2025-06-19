@@ -68,7 +68,17 @@ document.getElementById('loadPendingTransfers').addEventListener('click', async 
         const landId = e.target.getAttribute('data-id');
         try {
           await contract.methods.approveTransfer(landId).send({ from: currentAccount });
-          alert('Transfer Approved');
+          const successDiv = document.getElementById("sucess-approve");
+          successDiv.innerHTML = `
+  <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative shadow-md" role="alert">
+    <strong class="font-bold">✅ Transfer Approved!</strong>
+    <span class="block sm:inline">The land ownership has been successfully transferred.</span>
+  </div>
+`;
+
+          setTimeout(() => {
+            successDiv.innerHTML = ""; // Clear the message after 5 seconds
+          }, 5000);
           e.target.closest('div').parentElement.remove(); // remove the card
         } catch (err) {
           alert('Error approving transfer: ' + err.message);

@@ -24509,12 +24509,12 @@
     "5777": {
       "events": {},
       "links": {},
-      "address": "0x47106027BE5CBa0267D5078Dd5085fAeA1729244",
-      "transactionHash": "0x558928a87bda7d7e1adbe76db31c7606c616bafd57a82e6f866971b1f54c0d67"
+      "address": "0x08ACC4032Ed600bA875B481B48738736a7Dc3F7C",
+      "transactionHash": "0x8d12e06bc430ae8cef2bda92576c6ba6fdca29c98d949805f5092673996f47ec"
     }
   },
   "schemaVersion": "3.4.16",
-  "updatedAt": "2025-06-15T15:31:37.817Z",
+  "updatedAt": "2025-06-19T10:38:49.140Z",
   "networkType": "ethereum",
   "devdoc": {
     "kind": "dev",

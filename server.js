@@ -74,7 +74,7 @@ app.post('/login', (req, res) => {
         const token = jwt.sign(
             { UserId: user.UserId },
             jwtSecret,
-            { expiresIn: '2m' }
+            { expiresIn: '30m' }
         );
 
         res.json({
@@ -111,7 +111,7 @@ app.post('/login/admin', (req, res) => {
         const token = jwt.sign(
             { AdminId: admin.AdminId },
             jwtSecret,
-            { expiresIn: '2m' }
+            { expiresIn: '30m' }
         );
 
         res.json({

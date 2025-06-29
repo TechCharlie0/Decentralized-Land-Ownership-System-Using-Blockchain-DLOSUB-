@@ -62,8 +62,84 @@ async function loadOwnerStats(ownerAddress) {
         document.getElementById("landsForSale").innerText = landsForSale;
         document.getElementById("pendingRequests").innerText = pendingTransfers;
         document.getElementById("totalTransfers").innerText = approvedTransfers;
+
+
+        let Chart = document.getElementById('chartsContainer');
+        Chart.classList.remove('hidden')
+        displayUserCharts({
+            totalLands,
+            landsForSale,
+            pendingTransfers,
+            approvedTransfers
+        });
+
+
     } catch (error) {
         console.error("Error loading stats:", error);
         alert("❌ Could not load owner stats.");
     }
+}
+
+
+
+function displayUserCharts({ totalLands, landsForSale, pendingTransfers, approvedTransfers }) {
+    // Line Chart
+    const lineCtx = document.getElementById('lineChart').getContext('2d');
+    new Chart(lineCtx, {
+        type: 'line',
+        data: {
+            labels: ['Total Lands', 'Lands for Sale', 'Pending Transfers', 'Approved Transfers'],
+            datasets: [{
+                label: 'Your Land Stats',
+                data: [totalLands, landsForSale, pendingTransfers, approvedTransfers],
+                borderColor: 'rgba(54, 162, 235, 0.8)',
+                backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                tension: 0.3,
+                fill: true,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    precision: 0
+                }
+            }
+        }
+    });
+
+    // Polar Area Chart
+    const polarCtx = document.getElementById('polarChart').getContext('2d');
+    new Chart(polarCtx, {
+        type: 'polarArea',
+        data: {
+            labels: ['Total Lands', 'Lands for Sale', 'Pending Transfers'],
+            datasets: [{
+                data: [totalLands, landsForSale, pendingTransfers],
+                backgroundColor: [
+                    'rgba(255, 159, 64, 0.6)',
+                    'rgba(255, 205, 86, 0.6)',
+                    'rgba(255, 99, 132, 0.6)',
+                ],
+                borderColor: [
+                    'rgba(255, 159, 64, 1)',
+                    'rgba(255, 205, 86, 1)',
+                    'rgba(255, 99, 132, 1)',
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'right',
+
+                }
+            }
+        }
+    });
 }

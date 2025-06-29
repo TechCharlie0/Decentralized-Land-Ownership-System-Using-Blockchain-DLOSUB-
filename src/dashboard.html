@@ -14,6 +14,8 @@
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </head>
 
 <body class="bg-gray-100">
@@ -241,6 +243,28 @@
                 </div>
 
             </div>
+
+            <div id="chartsContainer" class="flex flex-wrap justify-center gap-8 my-10 hidden">
+                <!-- Line Chart Container -->
+                <div class="w-full md:w-[46%] h-[20rem] bg-white rounded-2xl shadow-md p-6 flex flex-col">
+                    <h2 class="text-gray-900 text-2xl font-bold mb-4 border-b-2 border-orange-500 pb-2">
+                        Land Stats Over Time
+                    </h2>
+                    <canvas id="lineChart" class="flex-grow"></canvas>
+                </div>
+
+                <!-- Polar Area Chart Container -->
+                <div class="w-full md:w-[46%]  h-[20rem] bg-white rounded-2xl shadow-md p-6 flex flex-col">
+                    <h2 class="text-gray-900 text-2xl font-bold mb-4 border-b-2 border-orange-500 pb-2">
+                        Land Distribution Overview
+                    </h2>
+                    <canvas id="polarChart" class="flex-grow"></canvas>
+                </div>
+            </div>
+
+
+
+
         </div>
     </main>
 

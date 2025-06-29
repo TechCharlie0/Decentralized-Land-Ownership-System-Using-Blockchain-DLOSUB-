@@ -1914,8 +1914,8 @@
     "5777": {
       "events": {},
       "links": {},
-      "address": "0x5aeB6c13eA4f1b85Fb6196eC9cad7cF0ee41B40b",
-      "transactionHash": "0x6f49fb47f5ddc742e73afa2c6af092e1372b771a024ba2e938bc14ce5a6cf01f"
+      "address": "0x52514727741D5EEe36370E7a90Daf0E888354A75",
+      "transactionHash": "0xdd0ccf8c5a2d06330951cfca5b65ab42852367a8e8748325685a1908032154e7"
     },
     "1668855156922": {
       "events": {},
@@ -1925,7 +1925,7 @@
     }
   },
   "schemaVersion": "3.4.16",
-  "updatedAt": "2025-06-19T10:38:49.152Z",
+  "updatedAt": "2025-06-29T14:50:21.255Z",
   "networkType": "ethereum",
   "devdoc": {
     "kind": "dev",

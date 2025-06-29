@@ -29,6 +29,7 @@ document.getElementById('loadPendingTransfers').addEventListener('click', async 
     }
 
     for (const id of pendingIds) {
+      const landReq = await contract.methods.lands(id).call();
       const land = await contract.methods.verifyLand(id).call();
       const card = document.createElement('div');
       card.className = 'bg-orange-50 border border-orange-200 rounded-xl p-6 mb-6 shadow-sm hover:shadow-md transition';
@@ -46,9 +47,11 @@ document.getElementById('loadPendingTransfers').addEventListener('click', async 
           </div>
 
           <div class="bg-white border border-orange-200 rounded-lg p-3 shadow-sm hover:shadow-md transition col-span-2">
-            <div class="text-xs text-orange-600 font-semibold uppercase mb-1">Owner</div>
-            <div class="text-sm font-semibold text-gray-800 break-words">${land[6]}</div>
-          </div>
+            <div class="text-xs text-orange-600 font-semibold uppercase mb-1">Requested By
+</div>
+            <div class="text-sm font-semibold text-gray-800 break-words">${landReq.transferRequest}</div>
+          
+            </div>
 
 
 

@@ -3,7 +3,7 @@ import { web3, contract } from '../web3/connect.js';
 document.getElementById('requestTransferForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const error = document.getElementById('error');
-    error.innerHTML = ''; // Clear previous error
+    error.innerHTML = '';
     try {
         const accounts = await web3.eth.getAccounts();
         const landId = document.getElementById('requestLandId').value;

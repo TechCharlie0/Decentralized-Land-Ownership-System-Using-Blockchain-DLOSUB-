@@ -6,7 +6,8 @@ let contract;
 let accounts = [];
 
 /* 1️⃣  Connect wallet + load data  */
-document.getElementById("connectBtn").addEventListener("click", async () => {
+// document.getElementById("connectBtn").addEventListener("click", async () => {
+window.addEventListener("load", async () => {
   if (typeof window.ethereum === "undefined") {
     alert("Please install MetaMask.");
     return;
@@ -17,7 +18,7 @@ document.getElementById("connectBtn").addEventListener("click", async () => {
     accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
     contract = new web3.eth.Contract(contractABI, contractAddress);
 
-    document.getElementById("connectBtn").classList.add("hidden");
+    // document.getElementById("connectBtn").classList.add("hidden");
     document.getElementById('recentDeals').classList.remove('hidden')
   } catch (err) {
     console.error("Wallet connection failed:", err);

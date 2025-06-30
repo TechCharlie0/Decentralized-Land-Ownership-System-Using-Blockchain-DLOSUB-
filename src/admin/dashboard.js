@@ -3,10 +3,10 @@ import { contractABI, contractAddress } from "../contract-config.js";
 let web3;
 let contract;
 
-const connectButton = document.getElementById("connectButton");
+// const connectButton = document.getElementById("connectButton");
 const statsContainer = document.getElementById("statsContainer");
 
-connectButton.addEventListener("click", async () => {
+window.addEventListener("load", async () => {
     if (typeof window.ethereum === "undefined") {
         alert("Please install MetaMask to continue.");
         return;
@@ -17,7 +17,7 @@ connectButton.addEventListener("click", async () => {
         web3 = new Web3(window.ethereum);
         contract = new web3.eth.Contract(contractABI, contractAddress);
 
-        connectButton.classList.add("hidden");
+        // connectButton.classList.add("hidden");
         statsContainer.classList.remove("hidden");
 
         await loadAdminStats();
@@ -26,6 +26,7 @@ connectButton.addEventListener("click", async () => {
         alert("Could not connect wallet.");
     }
 });
+
 
 async function loadAdminStats() {
     try {

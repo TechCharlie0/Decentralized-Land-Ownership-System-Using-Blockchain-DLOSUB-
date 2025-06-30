@@ -6,7 +6,8 @@ let web3;
 let contract;
 let accounts;
 
-document.getElementById("connectBtn").addEventListener("click", async () => {
+// document.getElementById("connectBtn").addEventListener("click", async () => {
+window.addEventListener("load", async () => {
   if (typeof window.ethereum === 'undefined') {
     alert("Please install MetaMask to continue.");
     return;
@@ -17,7 +18,7 @@ document.getElementById("connectBtn").addEventListener("click", async () => {
     accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
 
     // Hide connect button after successful connection
-    document.getElementById("connectBtn").classList.add("hidden");
+    // document.getElementById("connectBtn").classList.add("hidden");
 
     // Initialize contract
     contract = new web3.eth.Contract(contractABI, contractAddress);

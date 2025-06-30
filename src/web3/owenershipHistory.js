@@ -34,8 +34,17 @@ async function loadOwnershipLogs() {
       .call();
 
     if (ownedLandIds.length === 0) {
-      container.innerHTML =
-        `<p class="text-center text-gray-600">📭 No lands owned yet.</p>`;
+      container.innerHTML = `
+  <div class="flex flex-col items-center justify-center p-6 bg-orange-50 rounded-xl shadow-md border border-orange-200 text-center max-w-md mx-auto mt-6">
+    <div class="text-5xl mb-4">📭</div>
+    <h2 class="text-xl font-bold text-orange-700">No Lands Owned Yet</h2>
+    <p class="text-sm text-orange-600 mt-2">
+Once you own a land, its ownership history will be displayed here.
+
+    </p>
+  </div>
+`;
+
       return;
     }
 

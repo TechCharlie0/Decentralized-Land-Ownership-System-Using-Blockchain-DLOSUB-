@@ -38,7 +38,18 @@ async function loadAllLands() {
     const allLands = await contract.methods.getAllLands().call();
 
     if (allLands.length === 0) {
-      container.innerHTML = `<p class="col-span-full text-center text-gray-600">🚫 No lands found.</p>`;
+      container.outerHTML = `
+  <div class="flex items-center justify-center ">
+    <div class="flex flex-col items-center justify-center p-6 bg-orange-50 rounded-xl shadow-md border border-orange-200 text-center max-w-md w-full">
+      <div class="text-4xl mb-3">🚫</div>
+      <h2 class="text-lg font-semibold text-orange-700">No Lands Found</h2>
+      <p class="text-sm text-orange-600 mt-2">
+        Once lands are registered or listed, they will be displayed here for you to explore.
+      </p>
+    </div>
+  </div>
+`;
+
       return;
     }
 
@@ -46,18 +57,18 @@ async function loadAllLands() {
     allLands.forEach(land => {
       const card = document.createElement("div");
       card.className =
-        "bg-orange-100 border border-orange-300 rounded-xl p-6 mb-6 shadow-sm hover:shadow-md transition";
+        "bg-gray-400 border border-gray-300 rounded-xl p-6 mb-6 shadow-sm hover:shadow-md transition";
 
       card.innerHTML = `
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
     <!-- Land ID -->
-    <div class="bg-white border border-orange-200 rounded-lg p-4 shadow-sm hover:shadow-md transition">
+    <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm hover:shadow-md transition">
       <div class="text-xs text-orange-600 font-semibold uppercase mb-1">Land ID</div>
       <div class="text-sm font-semibold text-gray-800">${land.id}</div>
     </div>
 
     <!-- plot No -->
-    <div class="bg-white border border-orange-200 rounded-lg p-4 shadow-sm hover:shadow-md transition">
+    <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm hover:shadow-md transition">
       <div class="text-xs text-orange-600 font-semibold uppercase mb-1">Plot No</div>
       <div class="text-sm font-semibold text-gray-800">${land.plotNumber}</div>
     </div>
@@ -65,19 +76,19 @@ async function loadAllLands() {
    
 
     <!-- Area -->
-    <div class="bg-white border border-orange-200 rounded-lg p-4 shadow-sm hover:shadow-md transition">
+    <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm hover:shadow-md transition">
       <div class="text-xs text-orange-600 font-semibold uppercase mb-1">Area (sq. yd)</div>
       <div class="text-sm font-semibold text-gray-800">${land.areaSqYd}</div>
     </div>
 
     <!-- District -->
-    <div class="bg-white border border-orange-200 rounded-lg p-4 shadow-sm hover:shadow-md transition">
+    <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm hover:shadow-md transition">
       <div class="text-xs text-orange-600 font-semibold uppercase mb-1">District</div>
       <div class="text-sm font-semibold text-gray-800">${land.district}</div>
     </div>
 
     <!-- City -->
-    <div class="bg-white border border-orange-200 rounded-lg p-4 shadow-sm hover:shadow-md transition">
+    <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm hover:shadow-md transition">
       <div class="text-xs text-orange-600 font-semibold uppercase mb-1">City</div>
       <div class="text-sm font-semibold text-gray-800">${land.city}</div>
     </div>
@@ -85,13 +96,13 @@ async function loadAllLands() {
     
 
     <!-- State -->
-    <div class="bg-white border border-orange-200 rounded-lg p-4 shadow-sm hover:shadow-md transition">
+    <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm hover:shadow-md transition">
       <div class="text-xs text-orange-600 font-semibold uppercase mb-1">State</div>
       <div class="text-sm font-semibold text-gray-800">${land.state}</div>
     </div>
 
     <!-- For Sale Status -->
-    <div class="bg-white border border-orange-200 rounded-lg p-3 shadow-sm hover:shadow-md transition col-span-1 sm:col-span-2">
+    <div class="bg-white border border-gray-200 rounded-lg p-3 shadow-sm hover:shadow-md transition col-span-1 sm:col-span-2">
       <div class="text-xs text-orange-600 font-semibold uppercase mb-1">Owner</div>
             <div class="text-[11px] font-semibold text-gray-800">${land.owner}</div>
 

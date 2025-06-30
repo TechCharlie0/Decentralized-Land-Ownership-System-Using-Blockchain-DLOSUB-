@@ -127,10 +127,10 @@
                     </a>
                 </li>
                 <li>
-                    <a href="./ownershipHistroy.html"
+                    <a href="./recentTransfer.html"
                         class="flex  bg-gray-500 items-center p-2 rounded-lg hover:bg-gray-500">
                         <i class="fas fa-history text-xl text-white"></i>
-                        <span class="ml-3">Ownership History</span>
+                        <span class="ml-3">Recent Transfer</span>
                     </a>
                 </li>
 
@@ -169,17 +169,45 @@
             </div>
 
             <!-- Lands Grid -->
-            <div id="logsContainer" class="space-y-8"></div>
+
+            <div id="recentDeals" class="my-4 bg-white rounded-2xl p-8 border border-gray-500 shadow-sm hidden">
+                <h2 class="text-2xl font-bold text-gray-700 mb-6 flex items-center gap-2">
+                    📅 <span class="text-gray-600">Recent Land Transfers</span>
+                </h2>
+
+                <!-- Input Section -->
+                <div class="flex flex-wrap items-center gap-4 mb-6">
+                    <label for="recentCount" class="text-sm font-medium text-gray-700 whitespace-nowrap">
+                        🔢 Show Last
+                    </label>
+                    <input id="recentCount" type="number" min="1" placeholder="e.g. 5"
+                        class="w-24 px-3 py-2 border border-gray-300 rounded-lg shadow-sm text-sm   transition" />
+                    <button id="showRecentBtn"
+                        class="bg-gray-500 hover:bg-[#000000ba] text-white px-5 py-2 rounded-lg text-sm font-medium shadow-md transition">
+                        🔍 Show
+                    </button>
+                </div>
+
+                <!-- Transfers Grid -->
+                <div id="recentTransfers" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Dynamic cards will appear here -->
+                </div>
+            </div>
+
+
 
 
         </div>
+
+
+
 
     </main>
 
 
     <!-- <script type="module" src="./dashboard.js"></script> -->
 
-    <script type="module" src="./ownershipHistory.js"></script>
+    <script type="module" src="./recentTransfer.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 

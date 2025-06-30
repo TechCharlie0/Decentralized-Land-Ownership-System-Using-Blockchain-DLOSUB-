@@ -1,6 +1,6 @@
 // contract-config.js
 
-const contractAddress = "0xc08A73b70A3ab4F7397Ec253a401cc7B7b0772F2";
+const contractAddress = "0x7Abe8872a9d43CAd04426b92842bFc7D0398106e";
 
 const contractABI = [
     {
@@ -467,6 +467,20 @@ const contractABI = [
             }
         ],
         "name": "getPendingTransferRequests",
+        "outputs": [
+            {
+                "internalType": "uint256[]",
+                "name": "",
+                "type": "uint256[]"
+            }
+        ],
+        "stateMutability": "view",
+        "type": "function",
+        "constant": true
+    },
+    {
+        "inputs": [],
+        "name": "getAllPendingTransferRequests",
         "outputs": [
             {
                 "internalType": "uint256[]",

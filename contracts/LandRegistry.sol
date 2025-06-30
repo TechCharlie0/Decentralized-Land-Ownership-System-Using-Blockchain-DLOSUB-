@@ -218,6 +218,29 @@ contract LandRegistry {
         return pendingRequests;
     }
 
+
+
+    function getAllPendingTransferRequests() public view returns (uint256[] memory) {
+    uint256 count = 0;
+    for (uint256 i = 1; i <= landCount; i++) {
+        if (lands[i].transferRequest != address(0)) {
+            count++;
+        }
+    }
+
+    uint256[] memory pendingRequests = new uint256[](count);
+    uint256 index = 0;
+    for (uint256 i = 1; i <= landCount; i++) {
+        if (lands[i].transferRequest != address(0)) {
+            pendingRequests[index] = i;
+            index++;
+        }
+    }
+
+    return pendingRequests;
+}
+
+
     function getAllLands() public view returns (Land[] memory) {
         Land[] memory allLands = new Land[](landCount);
         for (uint256 i = 1; i <= landCount; i++) {

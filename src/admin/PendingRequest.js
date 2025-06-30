@@ -32,7 +32,7 @@ async function loadPendingRequests() {
   container.innerHTML = `<p class="col-span-full text-center text-gray-600">⏳ Loading pending transfer requests...</p>`;
 
   try {
-    const pendingLandIds = await contract.methods.getPendingTransferRequests(accounts[0]).call();
+    const pendingLandIds = await contract.methods.getAllPendingTransferRequests().call();
 
     if (pendingLandIds.length === 0) {
       container.outerHTML = `

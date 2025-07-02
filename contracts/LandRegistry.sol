@@ -13,6 +13,7 @@ contract LandRegistry {
         address owner;
         bool isForSale;
         address transferRequest;
+
     }
 
     struct OwnershipHistory {
@@ -54,13 +55,14 @@ contract LandRegistry {
         _;
     }
 
-    function registerLand(
+ function registerLand(
         string memory _plotNumber,
         string memory _area,
         string memory _district,
         string memory _city,
         string memory _state,
         uint256 _areaSqYd
+        
     ) public {
         bytes32 landHash = keccak256(
             abi.encodePacked(_plotNumber, _district, _state)
@@ -103,6 +105,7 @@ contract LandRegistry {
             _areaSqYd
         );
     }
+
 
     function putLandForSale(uint256 _landId) public onlyOwner(_landId) {
         lands[_landId].isForSale = true;

@@ -1,6 +1,6 @@
 // contract-config.js
 
-const contractAddress = "0xA90DEcf5da36f8935E4a7bd1117E7D4757954f27";
+const contractAddress = "0x728b4097E7e44326E220907392E481E163de89A3";
 
 const contractABI = [
     {

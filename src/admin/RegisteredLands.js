@@ -101,6 +101,7 @@ async function loadAllLands() {
       <div class="text-xs text-orange-600 font-semibold uppercase mb-1">State</div>
       <div class="text-sm font-semibold text-gray-800">${land.state}</div>
     </div>
+    
 
     <!-- For Sale Status -->
     <div class="bg-white border border-gray-200 rounded-lg p-3 shadow-sm hover:shadow-md transition col-span-1 sm:col-span-2">

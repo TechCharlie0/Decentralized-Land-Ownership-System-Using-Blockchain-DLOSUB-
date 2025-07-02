@@ -33,7 +33,7 @@ document.getElementById('requestTransferForm').addEventListener('submit', async 
             error.innerHTML = `
                 <div class="mt-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative text-sm">
                     <strong class="font-bold">Transfer Error:</strong>
-                    <span class="block sm:inline">This land is not for sale or another issue occurred: ${err.message}</span>
+                    <span class="block sm:inline">This land is not available for sale right now or another issue occurred: ${err.message}</span>
                 </div>
             `;
             setTimeout(() => {

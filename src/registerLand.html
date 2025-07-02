@@ -60,7 +60,7 @@
                 <!-- User Image Button -->
                 <button id="user-menu-button" data-dropdown-toggle="user-dropdown" data-dropdown-placement="bottom-end"
                     class="flex items-center space-x-2 focus:outline-none">
-                    <img src="./landing/assets/image/utsav.jpeg" class="w-10 h-10 md:w-12 md:h-12 rounded-full"
+                    <img src="./landing/assets/image/isha1.jpeg" class="w-10 h-10 md:w-12 md:h-12 rounded-full"
                         alt="User" />
                 </button>
 
@@ -68,26 +68,26 @@
                 <div id="user-dropdown"
                     class="z-50 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-64 dark:bg-gray-800 dark:divide-gray-700 absolute right-0 mt-2">
                     <div class="px-4 py-3 text-sm text-gray-900 dark:text-white">
-                        <div class="font-medium truncate">Utsab Wagle</div>
+                        <div class="font-medium truncate">Isha Kandel</div>
                         <div class="text-sm text-gray-500 dark:text-gray-400">
-                            utsab@example.com
+                            ishachttri@gmail.com
                         </div>
                     </div>
 
                     <div class="px-4 py-3">
                         <p class="text-sm text-gray-700 dark:text-gray-300">Address:</p>
                         <p class="text-sm font-medium text-gray-900 dark:text-white">
-                            Pokhara, Nepal
+                            Gaidakot, Nepal
                         </p>
                     </div>
 
                     <ul class="py-1 text-sm text-gray-700 dark:text-gray-200">
                         <li>
-                            <a href="./profile.php"
+                            <a href="./dashboard.html"
                                 class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Profile</a>
                         </li>
                         <li>
-                            <a href="./logout.php"
+                            <a href="#" id="logoutBtn"
                                 class="block px-4 py-2 text-red-600 hover:bg-red-100 dark:hover:bg-red-600 dark:text-red-400 dark:hover:text-white">Logout</a>
                         </li>
                     </ul>
@@ -224,7 +224,7 @@
                             required />
                         <input type="number" id="areaSqYd" placeholder="Area (Sq Yd)"
                             class="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
-                            required />
+                            autocomplete="address-line2" required />
                     </div>
                     <div class="text-right mt-8">
                         <button type="submit"
@@ -278,6 +278,7 @@
         </div>
         <!--  White Bitcoin Watermarks end -->
     </main>
+
     <script type="module" src="./web3/registerLand.js"></script>
     <script src="./authentication.js"></script>
 

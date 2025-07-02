@@ -8,6 +8,8 @@ const connectButton = document.getElementById("connectButton");
 const statsContainer = document.getElementById("statsContainer");
 const walletDisplay = document.getElementById("walletDisplay");
 const walletAddress = document.getElementById("walletAddress");
+const logsContent = document.getElementById('logsContent');
+
 
 connectButton.addEventListener("click", async () => {
     if (typeof window.ethereum === "undefined") {
@@ -26,6 +28,8 @@ connectButton.addEventListener("click", async () => {
         walletAddress.innerText = accounts[0];
 
         await loadOwnerStats(accounts[0]);
+        await setupTransferLogs(accounts);  // Pass accounts here!
+
     } catch (error) {
         console.error("Wallet connection error:", error);
         alert("❌ Could not connect wallet.");
@@ -143,3 +147,102 @@ function displayUserCharts({ totalLands, landsForSale, pendingTransfers, approve
         }
     });
 }
+
+async function setupTransferLogs(accounts) {
+    const currentUser = accounts[0].toLowerCase();
+
+    async function getBlockTimestamp(blockNumber) {
+        const block = await web3.eth.getBlock(blockNumber);
+        return block.timestamp;
+    }
+
+    // Format timestamp to readable string
+    function formatTimestamp(ts) {
+        const date = new Date(ts * 1000); // Convert UNIX timestamp to milliseconds
+        return date.toLocaleString(); // You can customize format if you want
+    }
+
+    // Listen for transfer requests
+    contract.events.TransferRequested({ fromBlock: 0 })
+        .on('data', async (event) => {
+            const landId = event.returnValues.id;
+            const requester = event.returnValues.requester.toLowerCase();
+            const ts = await getBlockTimestamp(event.blockNumber);
+            const formattedTime = formatTimestamp(ts);
+
+            if (requester === currentUser) {
+                logsContent.innerHTML += `
+  <div class="bg-blue-50 border border-blue-300 text-blue-700 px-4 py-3 rounded-lg shadow-sm mb-2 text-sm">
+    📥 You requested a transfer for Land ID <strong class="font-semibold">#${landId}</strong>.<br/>
+    <span class="text-xs text-gray-500">At: ${formattedTime}</span>
+  </div>
+`;
+            }
+        })
+        .on('error', error => console.error('Error on TransferRequested event:', error));
+
+    // Listen for transfer approvals
+    contract.events.TransferApproved({ fromBlock: 0 })
+        .on('data', async (event) => {
+            const landId = event.returnValues.id;
+            const newOwner = event.returnValues.newOwner.toLowerCase();
+            const ts = await getBlockTimestamp(event.blockNumber);
+            const formattedTime = formatTimestamp(ts);
+
+            const land = await contract.methods.lands(landId).call();
+            const pastOwner = land.owner.toLowerCase();
+
+            if (newOwner === currentUser) {
+                logsContent.innerHTML += `
+  <div class="bg-green-50 border border-green-300 text-green-700 px-4 py-3 rounded-lg shadow-sm mb-2 text-sm">
+    ✅ Your transfer request for Land ID <strong class="font-semibold">#${landId}</strong> was <span class="text-green-600 font-medium">ACCEPTED</span>.<br/>
+    <span class="text-xs text-gray-500">At: ${formattedTime}</span>
+  </div>
+`;
+            }
+
+            if (pastOwner === currentUser) {
+                logsContent.innerHTML += `
+  <div class="bg-green-50 border border-green-300 text-green-700 px-4 py-3 rounded-lg shadow-sm mb-2 text-sm">
+    📤 You <strong class="font-semibold text-green-700">APPROVED</strong> a transfer request for Land ID <strong class="font-semibold">#${landId}</strong>.<br/>
+    <span class="text-xs text-gray-500">At: ${formattedTime}</span>
+  </div>
+`;
+            }
+        })
+        .on('error', error => console.error('Error on TransferApproved event:', error));
+
+    // Listen for transfer denials
+    contract.events.TransferDenied({ fromBlock: 0 })
+        .on('data', async (event) => {
+            const landId = event.returnValues.id;
+            const requester = event.returnValues.requester.toLowerCase();
+            const ts = await getBlockTimestamp(event.blockNumber);
+            const formattedTime = formatTimestamp(ts);
+
+            const land = await contract.methods.lands(landId).call();
+            const owner = land.owner.toLowerCase();
+
+            if (requester === currentUser) {
+                logsContent.innerHTML += `
+  <div class="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-lg shadow-sm mb-2 text-sm">
+    ❌ Your transfer request for Land ID <strong class="font-semibold">#${landId}</strong> was <span class="text-red-600 font-semibold">REJECTED</span>.<br/>
+    <span class="text-xs text-gray-500">At: ${formattedTime}</span>
+  </div>
+`;
+            }
+
+            if (owner === currentUser) {
+                logsContent.innerHTML += `
+          <div class="bg-yellow-50 border border-yellow-300 text-yellow-800 px-4 py-3 rounded-lg shadow-sm mb-2 text-sm">
+  🚫 You <strong class="font-semibold">REJECTED</strong> a transfer request for Land ID <strong class="font-semibold">#${landId}</strong>.<br/>
+  <span class="text-xs text-gray-500">At: ${formattedTime}</span>
+</div>
+        `;
+            }
+        })
+        .on('error', error => console.error('Error on TransferDenied event:', error));
+}
+
+
+

@@ -45,9 +45,7 @@ async function loadPendingRequests() {
         You're all caught up! There are no transfer requests to approve at the moment.
       </p>
     </div>
-  </div>
-`;
-
+  </div>`;
       return;
     }
 

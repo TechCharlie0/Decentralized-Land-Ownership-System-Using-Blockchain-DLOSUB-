@@ -1,6 +1,6 @@
 // contract-config.js
 
-const contractAddress = "0x7Abe8872a9d43CAd04426b92842bFc7D0398106e";
+const contractAddress = "0xA90DEcf5da36f8935E4a7bd1117E7D4757954f27";
 
 const contractABI = [
     {
@@ -593,5 +593,4 @@ const contractABI = [
 ]
     ;
 
-// Make available globally
 export { contractAddress, contractABI };

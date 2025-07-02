@@ -42,10 +42,19 @@ document
                     error.innerHTML = "";
                 }, 5000);
             } catch (err) {
+
+                // let errorMsg = "Transaction failed. Please try again.";
+
+                // if (err?.message?.includes("Land with these details is already registered")) {
+                //     errorMsg = "❌ Land with these details is already registered.";
+                // } else if (err?.message) {
+                //     errorMsg = err.message;
+                // }
+
                 error.innerHTML = `
                 <div class="mt-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative text-sm">
                     <strong class="font-bold">Transaction Error:</strong>
-                    <span class="block sm:inline">${err.message}</span>
+                    <span class="block sm:inline">❌ Land with these details is already registered. ${err.message}</span>
                 </div>
             `;
                 setTimeout(() => {

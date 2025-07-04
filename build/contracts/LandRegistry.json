@@ -25526,12 +25526,12 @@
     "5777": {
       "events": {},
       "links": {},
-      "address": "0xC37764137905Ec05104BBaF3dbDA4a5AdB5FDA6c",
-      "transactionHash": "0x3063555a526f01f90b9f4ce948cc57c17ca3928b77a7ae9b01084c8586051d63"
+      "address": "0x7D2a51E8d1e63deFCBE7A4a0f987D30A0cEaB223",
+      "transactionHash": "0x13cdb54a837182c31129e0a24c60ccd6ff19f612ba7afbdec3189464ab4173d1"
     }
   },
   "schemaVersion": "3.4.16",
-  "updatedAt": "2025-07-03T02:04:01.046Z",
+  "updatedAt": "2025-07-04T14:28:56.238Z",
   "networkType": "ethereum",
   "devdoc": {
     "kind": "dev",

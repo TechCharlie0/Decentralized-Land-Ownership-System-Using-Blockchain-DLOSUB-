@@ -6,7 +6,6 @@ document.getElementById('loadPendingTransfers').addEventListener('click', async 
     const currentAccount = accounts[0];
 
     const pendingIds = await contract.methods.getPendingTransferRequests(currentAccount).call();
-
     const pendingList = document.getElementById('pendingList');
     pendingList.innerHTML = '';
 

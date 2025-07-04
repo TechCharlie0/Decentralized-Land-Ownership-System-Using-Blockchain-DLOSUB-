@@ -10,6 +10,7 @@ document
 
         try {
             const accounts = await web3.eth.getAccounts();
+            // console.log(accounts);
 
             try {
                 await contract.methods

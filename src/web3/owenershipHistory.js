@@ -48,7 +48,7 @@ Once you own a land, its ownership history will be displayed here.
       return;
     }
 
-    container.innerHTML = ""; // clear loader
+    container.innerHTML = "";
 
     for (const landId of ownedLandIds) {
       const land = await contract.methods.lands(landId).call();
@@ -56,7 +56,7 @@ Once you own a land, its ownership history will be displayed here.
         .getPastOwnershipDetails(landId)
         .call();
 
-      /* Build history list items */
+      /*  history list items */
       const historyRows = history
         .map((entry) => {
           const date = new Date(entry.timestamp * 1000).toLocaleString();
@@ -74,7 +74,7 @@ Once you own a land, its ownership history will be displayed here.
       const card = document.createElement("div");
       card.className =
         "bg-white rounded-2xl shadow-lg hover:shadow-2xl transition p-6 sm:p-8 max-w-3xl w-full mx-auto";
-      card.id = `land-card-${land.id}`;     // ⬅️  UNIQUE ID USED BY downloadPDF()
+      card.id = `land-card-${land.id}`;
 
       card.innerHTML = `
         <div class="space-y-6">
@@ -138,7 +138,7 @@ Once you own a land, its ownership history will be displayed here.
   }
 }
 
-/* 3️⃣  Generate PDF for one card  */
+/*  Generate PDF for one card  */
 window.downloadPDF = async function (landId) {
   const card = document.getElementById(`land-card-${landId}`);
   if (!card) return alert("Card not found!");
@@ -147,11 +147,9 @@ window.downloadPDF = async function (landId) {
   const pdf = new jsPDF({ unit: "pt", format: "a4" });
 
   try {
-    // html2canvas: render at 2× for sharper PDF
     const canvas = await html2canvas(card, { scale: 2 });
     const imgData = canvas.toDataURL("image/png");
 
-    /* Maintain aspect ratio, fit width of A4 page */
     const pageWidth = pdf.internal.pageSize.getWidth();
     const imgProps = pdf.getImageProperties(imgData);
     const pageHeight = (imgProps.height * pageWidth) / imgProps.width;

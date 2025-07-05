@@ -18,8 +18,8 @@ connectButton.addEventListener("click", async () => {
     }
 
     try {
-        accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
         web3 = new Web3(window.ethereum);
+        accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
         contract = new web3.eth.Contract(contractABI, contractAddress);
 
         connectButton.classList.add("hidden");

@@ -8,7 +8,7 @@ const cors = require("cors");
 
 const app = express();
 const port = 3000;
-const jwtSecret = "your_secret_key"; // Replace with env var in production
+const jwtSecret = "your_secret_key";
 
 // CORS middleware
 app.use(

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Decentralized Land Ownership System</title>
+
+    <link rel="stylesheet" href="./landing/assets/style/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@3"></script> -->
+    <!-- favicon  -->
+    <link rel="icon" type="image/png" href="./favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="./favicon/favicon.svg" />
+    <link rel="shortcut icon" href="./favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="MyWebSite" />
+    <link rel="manifest" href="./favicon/site.webmanifest" />
+    <!-- favicon end -->
+
+
+</head>
+
+<body>
+
+    <!-- HEADER CONTAINER  -->
+    <header>
+        <div class="header-info">
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Bharatpur-11, U-TEC Chowk , Chitwan</span>
+            </div>
+            <div class="phone">
+                <i class="fas fa-phone"></i>
+                <span> <a href="tel:+977-9865252767">9869896545 </a></span>
+            </div>
+            <div class="opening-hours">
+                <i class="fas fa-clock bx-x"></i>
+                <span>Sun-Fri: 5:00 AM - 9:00 PM</span>
+            </div>
+        </div>
+    </header>
+    <!-- HEADER CONTAINER  END -->
+
+    <!-- NAVBAR CONTAINER  -->
+
+    <nav>
+        <div class="navbar">
+            <div class="logo">
+                <img src="./landing/assets/image/mainlogo.png" alt="Decentralized Land Ownership">
+            </div>
+
+            <div class="nav-links">
+
+                <ul>
+                    <li><a href="./landing/howItswork.html">How It Works </a></li>
+                    <li class="active"><a class="hov-line" href="./index.html">Home</a></li>
+                    <li><a class="hov-line" href="./landing/about.html">About us</a>
+
+
+                    </li>
+                    <li><a class="hov-line" href="./landing/contact.html">Contact Us</a></li>
+
+                    <li><a href="./landing/login.html">Log in</a></li>
+                </ul>
+            </div>
+            <div class="toggle_btn">
+                <i class="fa-solid fa-bars "></i>
+            </div>
+
+
+        </div>
+
+
+        <!--  MEDIA QUERY DROPDOWN -->
+        <div class="dropdown_menu ">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./landing/about.html">About Us</a></li>
+            <li><a href="./landing/howItswork.html">How It Works</a></li>
+
+            <li><a href="./landing/contact.html">Contact Us</a></li>
+            <a href="./landing/login.html" class="action-btn">Log In</a>
+        </div>
+        <!--  MEDIA QUERY DROPDOWN END-->
+
+    </nav>
+    <!-- NAVBAR  CONTAINER END -->
+
+    <main>
+
+
+        <!-- Hero section   -->
+
+        <div class="flex bg-[#FEF0DA]  text-gray-900 sm:flex-col relative h-[90vh]">
+            <div
+                class="w-full flex flex-col sm:flex-row items-start  sm:items-center sm:justify-between px-4 sm:mt-[6.5rem]">
+
+
+                <div class="relative ml-4 md:ml-12 flex-1">
+                    <!-- Badge Button -->
+                    <button
+                        class="flex items-center px-6 py-4 my-4 font-medium text-orange-600 bg-transparent border rounded-full border-orange-400 shadow-[rgba(255,166,0,0.12)_0px_-7px_11px_0px_inset] ">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                            class="text-orange-600 fill-current mr-2 h-5 w-6" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M5 4a.75.75 0 0 1 .738.616l.252 1.388A1.25 1.25 0 0 0 6.996 7.01l1.388.252a.75.75 0 0 1 0 1.476l-1.388.252A1.25 1.25 0 0 0 5.99 9.996l-.252 1.388a.75.75 0 0 1-1.476 0L4.01 9.996A1.25 1.25 0 0 0 3.004 8.99l-1.388-.252a.75.75 0 0 1 0-1.476l1.388-.252A1.25 1.25 0 0 0 4.01 6.004l.252-1.388A.75.75 0 0 1 5 4ZM12 1a.75.75 0 0 1 .721.544l.195.682c.118.415.443.74.858.858l.682.195a.75.75 0 0 1 0 1.442l-.682.195a1.25 1.25 0 0 0-.858.858l-.195.682a.75.75 0 0 1-1.442 0l-.195-.682a1.25 1.25 0 0 0-.858-.858l-.682-.195a.75.75 0 0 1 0-1.442l.682-.195a1.25 1.25 0 0 0 .858-.858l.195-.682A.75.75 0 0 1 12 1ZM10 11a.75.75 0 0 1 .728.568.968.968 0 0 0 .704.704.75.75 0 0 1 0 1.456.968.968 0 0 0-.704.704.75.75 0 0 1-1.456 0 .968.968 0 0 0-.704-.704.75.75 0 0 1 0-1.456.968.968 0 0 0 .704-.704A.75.75 0 0 1 10 11Z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <h1 class=" md:font-bold">Powered by Blockchain – DLOSUB</h1>
+                    </button>
+
+                    <!-- Main Heading -->
+                    <span
+                        class="leading-[1] sm:text-[60px] sm:w-[33rem] text-[22px] font-bold inline-block text-gray-900">
+                        Decentralized
+                        <span class="text-orange-600">
+                            Land Ownership
+                        </span>
+                    </span>
+
+                    <!-- Description -->
+                    <p class="pointer-events-none font-['Merriweather'] italic my-4 md:my-8 text-black w-full md:w-2/3">
+                        DLOSUB is a decentralized land registry platform that ensures secure, transparent, and
+                        tamper-proof property
+                        management. Experience seamless ownership verification, fraud prevention, and trustworthy
+                        property transfers — all
+                        powered by blockchain technology.
+                    </p>
+
+                    <!-- Get Started Button -->
+                    <a href="#" aria-label="Get started">
+                        <button id="Explore-btn"
+                            class=" py-2 px-8 rounded font-extrabold text-orange-600 border border-orange-400 hover:scale-105 hover:text-orange-700 transition ">
+                            Explore Properties
+                        </button>
+                    </a>
+                </div>
+
+                <!-- Image Section -->
+                <img src="./landing/assets/image/undraw_digital-currency_u5p6.svg"
+                    class="w-full max-w-[500px] sm:max-w-[600px] md:max-w-md lg:max-w-xl xl:max-w-2xl h-auto object-contain mx-auto sm:mx-0"
+                    alt="Tech Stack" />
+
+            </div>
+
+            <!--  Bitcoin Watermarks -->
+            <div id="bitcoin" class="absolute inset-0 pointer-events-none z-0">
+                <!-- Top Left -->
+                <svg class="absolute top-10 left-10 w-16 h-16 opacity-50 " xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 64 64" fill="none">
+                    <path
+                        d="M63.04 39.741c-4.274 17.143-21.638 27.575-38.783 23.301C7.12 58.768-3.313 41.404.962 24.262 5.234 7.117 22.597-3.317 39.737.957c17.144 4.274 27.576 21.64 23.302 38.784z"
+                        fill="#f7931a" />
+                    <path
+                        d="M46.11 27.441c.636-4.258-2.606-6.547-7.039-8.074l1.438-5.768-3.512-.875-1.4 5.616c-.922-.23-1.87-.447-2.812-.662l1.41-5.653-3.509-.875-1.439 5.766c-.764-.174-1.514-.346-2.242-.527l.004-.018-4.842-1.209-.934 3.75s2.605.597 2.55.634c1.422.355 1.68 1.296 1.636 2.042l-1.638 6.571c.098.025.225.061.365.117l-.37-.092-2.297 9.205c-.174.432-.615 1.08-1.609.834.035.051-2.552-.637-2.552-.637l-1.743 4.02 4.57 1.139c.85.213 1.683.436 2.502.646l-1.453 5.835 3.507.875 1.44-5.772c.957.26 1.887.5 2.797.726L27.504 50.8l3.511.875 1.453-5.823c5.987 1.133 10.49.676 12.383-4.738 1.527-4.36-.075-6.875-3.225-8.516 2.294-.531 4.022-2.04 4.483-5.157zM38.087 38.69c-1.086 4.36-8.426 2.004-10.807 1.412l1.928-7.729c2.38.594 10.011 1.77 8.88 6.317zm1.085-11.312c-.99 3.966-7.1 1.951-9.083 1.457l1.748-7.01c1.983.494 8.367 1.416 7.335 5.553z"
+                        fill="#ffffff" />
+                </svg>
+
+                <!-- Bottom Right -->
+                <svg class="absolute bottom-12 right-20 w-20 h-20 opacity-50  rotate-12"
+                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+                    <path
+                        d="M63.04 39.741c-4.274 17.143-21.638 27.575-38.783 23.301C7.12 58.768-3.313 41.404.962 24.262 5.234 7.117 22.597-3.317 39.737.957c17.144 4.274 27.576 21.64 23.302 38.784z"
+                        fill="#f7931a" />
+                    <path
+                        d="M46.11 27.441c.636-4.258-2.606-6.547-7.039-8.074l1.438-5.768-3.512-.875-1.4 5.616c-.922-.23-1.87-.447-2.812-.662l1.41-5.653-3.509-.875-1.439 5.766c-.764-.174-1.514-.346-2.242-.527l.004-.018-4.842-1.209-.934 3.75s2.605.597 2.55.634c1.422.355 1.68 1.296 1.636 2.042l-1.638 6.571c.098.025.225.061.365.117l-.37-.092-2.297 9.205c-.174.432-.615 1.08-1.609.834.035.051-2.552-.637-2.552-.637l-1.743 4.02 4.57 1.139c.85.213 1.683.436 2.502.646l-1.453 5.835 3.507.875 1.44-5.772c.957.26 1.887.5 2.797.726L27.504 50.8l3.511.875 1.453-5.823c5.987 1.133 10.49.676 12.383-4.738 1.527-4.36-.075-6.875-3.225-8.516 2.294-.531 4.022-2.04 4.483-5.157zM38.087 38.69c-1.086 4.36-8.426 2.004-10.807 1.412l1.928-7.729c2.38.594 10.011 1.77 8.88 6.317zm1.085-11.312c-.99 3.966-7.1 1.951-9.083 1.457l1.748-7.01c1.983.494 8.367 1.416 7.335 5.553z"
+                        fill="#ffffff" />
+                </svg>
+
+                <!-- Center Faint -->
+                <svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 opacity-50 "
+                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+                    <path
+                        d="M63.04 39.741c-4.274 17.143-21.638 27.575-38.783 23.301C7.12 58.768-3.313 41.404.962 24.262 5.234 7.117 22.597-3.317 39.737.957c17.144 4.274 27.576 21.64 23.302 38.784z"
+                        fill="#f7931a" />
+                    <path
+                        d="M46.11 27.441c.636-4.258-2.606-6.547-7.039-8.074l1.438-5.768-3.512-.875-1.4 5.616c-.922-.23-1.87-.447-2.812-.662l1.41-5.653-3.509-.875-1.439 5.766c-.764-.174-1.514-.346-2.242-.527l.004-.018-4.842-1.209-.934 3.75s2.605.597 2.55.634c1.422.355 1.68 1.296 1.636 2.042l-1.638 6.571c.098.025.225.061.365.117l-.37-.092-2.297 9.205c-.174.432-.615 1.08-1.609.834.035.051-2.552-.637-2.552-.637l-1.743 4.02 4.57 1.139c.85.213 1.683.436 2.502.646l-1.453 5.835 3.507.875 1.44-5.772c.957.26 1.887.5 2.797.726L27.504 50.8l3.511.875 1.453-5.823c5.987 1.133 10.49.676 12.383-4.738 1.527-4.36-.075-6.875-3.225-8.516 2.294-.531 4.022-2.04 4.483-5.157zM38.087 38.69c-1.086 4.36-8.426 2.004-10.807 1.412l1.928-7.729c2.38.594 10.011 1.77 8.88 6.317zm1.085-11.312c-.99 3.966-7.1 1.951-9.083 1.457l1.748-7.01c1.983.494 8.367 1.416 7.335 5.553z"
+                        fill="#ffffff" />
+                </svg>
+            </div>
+            <!--  Bitcoin Watermarks -->
+
+
+
+        </div>
+
+
+        <!-- Hero section  end -->
+
+
+        <!-- service we offer  -->
+
+        <section class="py-12 bg-gray-100 text-gray-900">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2
+                    class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-12  text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-yellow-600 ">
+                    Services We Offer
+                    <!-- for Decentralized Land Ownership -->
+                </h2>
+
+
+                <div class="grid md:grid-cols-3 gap-8">
+
+                    <div
+                        class=" card p-6 rounded-lg shadow-md hover:shadow-lg transition bg-[#FFE8CC] hover:cursor-pointer hover:text-[#F78B02] ">
+                        <div class="text-red-500 mb-2 text-3xl">🏛️</div>
+                        <h3 class="text-xl font-semibold mb-2 ">Blockchain Land Registry</h3>
+                        <p class="text-gray-700">Securely records land ownership on the blockchain, ensuring immutable,
+                            transparent, and verifiable property titles.</p>
+                    </div>
+
+                    <div
+                        class=" card p-6 rounded-lg shadow-md hover:shadow-lg transition bg-[#FFE8CC] hover:cursor-pointer">
+                        <div class="text-red-500 mb-2 text-3xl">🔒</div>
+                        <h3 class="text-xl font-semibold mb-2">Tamper-Proof Ownership</h3>
+                        <p class="text-gray-700">Prevents unauthorized alterations to property records using
+                            cryptographic validation and smart contracts.</p>
+                    </div>
+
+                    <div
+                        class="card p-6 rounded-lg shadow-md hover:shadow-lg transition bg-[#FFE8CC] hover:cursor-pointer">
+                        <div class="text-red-500 mb-2 text-3xl">👥</div>
+                        <h3 class="text-xl font-semibold mb-2">Owner Verification</h3>
+                        <p class="text-gray-700">Enables instant and secure verification of landowners through
+                            decentralized on-chain records.</p>
+                    </div>
+
+                    <div
+                        class="card p-6 rounded-lg shadow-md hover:shadow-lg transition bg-[#FFE8CC] hover:cursor-pointer">
+                        <div class="text-red-500 mb-2 text-3xl">🌐</div>
+                        <h3 class="text-xl font-semibold mb-2">Geo-Mapped Land Records</h3>
+                        <p class="text-gray-700">Integrates geographic data with blockchain to visualize land ownership
+                            and boundaries in real-time.</p>
+                    </div>
+
+                    <div
+                        class=" card p-6 rounded-lg shadow-md hover:shadow-lg transition bg-[#FFE8CC] hover:cursor-pointer">
+                        <div class="text-red-500 mb-2 text-3xl">⚖️</div>
+                        <h3 class="text-xl font-semibold mb-2">Fraud & Dispute Resolution</h3>
+                        <p class="text-gray-700">Reduces fraud and ownership disputes by maintaining a single source of
+                            truth verified by the network.</p>
+                    </div>
+
+                    <div
+                        class="card p-6 rounded-lg shadow-md hover:shadow-lg transition bg-[#FFE8CC] hover:cursor-pointer">
+                        <div class="text-red-500 mb-2 text-3xl">📄</div>
+                        <h3 class="text-xl font-semibold mb-2">Legal & Regulatory Compliance</h3>
+                        <p class="text-gray-700">Ensures compliance with government land ownership regulations using
+                            smart contract enforcement and transparency.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- service we offer end  -->
+
+
+        <!-- why dlosub  -->
+        <div class="about">
+            <div class="about-us">
+                <h3> LAND OWNERSHIP VERIFICATION PLATFORM 🛡️</h3>
+
+
+
+                <div class="sucess">
+                    <div class="learner">
+                        <i class="fas fa-landmark"></i>
+
+                        <span> 1,000+</span>
+                        <span>VERIFIED LAND REGISTRATIONS</span>
+                    </div>
+
+                    <div class="view">
+                        <i class="fas fa-shield-alt"></i>
+
+                        <span>5000+</span>
+                        <span>FRAUDS PREVENTED</span>
+                    </div>
+                    <div class="subscriber">
+                        </i> <i class="fas fa-chain"></i>
+                        <span>2,000+</span>
+                        <span>TRUSTED PROPERTY OWNERS</span>
+
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+        <!-- why dlosub end here  -->
+
+
+
+        <!-- How It Works -->
+
+        <section id="works" class="bg-gray-100 py-20 px-4">
+            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
+
+                <!-- Timeline Content -->
+                <div class="flex-1">
+                    <h2 class="text-4xl font-bold text-center lg:text-left text-red-500 mb-6 text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-yellow-500"
+                        data-aos="fade-up">
+                        How It Works
+                    </h2>
+                    <p class="text-center lg:text-left text-gray-700 mb-12 text-lg" data-aos="fade-up"
+                        data-aos-delay="100">
+                        Our decentralized land ownership platform simplifies property transactions with blockchain
+                        technology.
+                    </p>
+
+                    <!-- Timeline Steps -->
+                    <!-- Timeline Steps with vertical line -->
+                    <div class="relative pl-10 flex flex-col gap-12 border-l-4  border-red-500 ">
+
+                        <!-- Step 1 -->
+                        <div class="relative flex items-start gap-6 " data-aos="fade-up" data-aos-delay="150">
+                            <!-- Circle Checkpoint -->
+                            <div
+                                class="absolute -left-[54px] top-3.5 w-6 h-6 bg-white border-4 border-red-500 rounded-full z-10">
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-red-500 to-yellow-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-md shrink-0">
+                                👤
+                            </div>
+                            <div>
+                                <h3
+                                    class="text-2xl font-semibold text-gray-900 text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-yellow-500">
+                                    Create an Account</h3>
+                                <p class="text-gray-700 text-base">Sign up and verify your identity to get started with
+                                    decentralized land ownership.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="relative flex items-start gap-6" data-aos="fade-up" data-aos-delay="200">
+                            <div
+                                class="absolute -left-[54px] top-3.5 w-6 h-6 bg-white border-4 border-red-500 rounded-full z-10">
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-red-500 to-yellow-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-md shrink-0">
+                                💼
+                            </div>
+                            <div>
+                                <h3
+                                    class="text-2xl font-semibold text-gray-900 text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-yellow-500">
+                                    Connect Wallet</h3>
+                                <p class="text-gray-700 text-base">Link your blockchain wallet to securely manage your
+                                    land transactions.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative flex items-start gap-6" data-aos="fade-up" data-aos-delay="250">
+                            <div
+                                class="absolute -left-[54px] top-3.5 w-6 h-6 bg-white border-4 border-red-500 rounded-full z-10">
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-red-500 to-yellow-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-md shrink-0">
+                                🔍
+                            </div>
+                            <div>
+                                <h3
+                                    class="text-2xl font-semibold  text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-yellow-500">
+                                    Browse Properties</h3>
+                                <p class="text-gray-700 text-base">Explore available land parcels with verified
+                                    blockchain ownership records.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="relative flex items-start gap-6" data-aos="fade-up" data-aos-delay="300">
+                            <div
+                                class="absolute -left-[54px] top-3.5 w-6 h-6 bg-white border-4 border-red-500 rounded-full z-10">
+                            </div>
+                            <div
+                                class="bg-gradient-to-r from-red-500 to-yellow-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-md shrink-0">
+                                🏞️
+                            </div>
+                            <div>
+                                <h3
+                                    class="text-2xl font-semibold text-gray-900 text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-yellow-500">
+                                    Purchase Land</h3>
+                                <p class="text-gray-700 text-base">Buy land with cryptocurrency. Ownership transfers
+                                    securely on the blockchain.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="mt-10 lg:mt-14" data-aos="zoom-in" data-aos-delay="400">
+                        <a href="#register"
+                            class="inline-block bg-gradient-to-r from-red-500 to-yellow-500 text-white px-8 py-3 text-lg font-semibold rounded-full shadow-md hover:from-yellow-500 hover:to-red-500 transition duration-300">
+                            Get Started with DLOSUB
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Illustration Image -->
+                <div class="flex-1 " data-aos="fade-left" data-aos-delay="300">
+                    <img src="./landing/assets/image/Technology Illustration.svg" alt="Technology Illustration"
+                        class="w-full h-auto max-w-md mx-auto lg:mx-0 " />
+                </div>
+            </div>
+        </section>
+        <!-- How It Works end  -->
+
+
+        <!-- our mission  -->
+        <section class="bg-[#F0F0F0] px-6 py-12 md:px-16 lg:px-24">
+            <h2 class="text-4xl font-bold text-[#F78B02] mb-4">Our Mission</h2>
+            <p class="text-black  max-w-3xl">
+                At DLOSUB, our mission is to revolutionize the land ownership ecosystem by leveraging blockchain
+                technology for transparency, security, and decentralization. We are committed to:
+            </p>
+
+            <div class="grid lg:grid-cols-2 gap-10 items-center">
+                <!-- Left Content -->
+                <div class="space-y-5">
+                    <div
+                        class="bg-white hover:bg-[#FFE8CC] transition-all duration-300 transform hover:scale-105 shadow-md rounded-lg p-5 flex items-start gap-4 hover:cursor-pointer">
+                        <span class="text-[#F78B02] text-2xl">🌐</span>
+                        <p class="text-black font-medium">Creating a trustless and transparent system for land
+                            registration and transfer of ownership.</p>
+                    </div>
+
+                    <div
+                        class="bg-white hover:bg-[#FFE8CC] transition-all duration-300 transform hover:scale-105 shadow-md rounded-lg p-5 flex items-start gap-4 hover:cursor-pointer">
+                        <span class="text-[#F78B02] text-2xl">🔗</span>
+                        <p class="text-black font-medium">Utilizing smart contracts to automate verification, reduce
+                            fraud, and eliminate intermediaries.</p>
+                    </div>
+
+                    <div
+                        class="bg-white hover:bg-[#FFE8CC] transition-all duration-300 transform hover:scale-105 shadow-md rounded-lg p-5 flex items-start gap-4 hover:cursor-pointer">
+                        <span class="text-[#F78B02] text-2xl">📜</span>
+                        <p class="text-black font-medium">Providing immutable land records stored on a decentralized
+                            blockchain network.</p>
+                    </div>
+
+                    <div
+                        class="bg-white hover:bg-[#FFE8CC] transition-all duration-300 transform hover:scale-105 shadow-md rounded-lg p-5 flex items-start gap-4 hover:cursor-pointer">
+                        <span class="text-[#F78B02] text-2xl">📱</span>
+                        <p class="text-black font-medium">Ensuring accessibility and ease of use through a secure and
+                            intuitive web interface.</p>
+                    </div>
+
+                    <div
+                        class="bg-white hover:bg-[#FFE8CC] transition-all duration-300 transform hover:scale-105 shadow-md rounded-lg p-5 flex items-start gap-4 hover:cursor-pointer">
+                        <span class="text-[#F78B02] text-2xl">🔒</span>
+                        <p class="text-black font-medium">Enhancing user privacy and data protection with end-to-end
+                            encryption and blockchain integrity.</p>
+                    </div>
+                </div>
+
+                <!-- Right Image -->
+                <div class="flex justify-center">
+                    <img src="./landing/assets/image/mission.png" alt="Our Mission" class=" max-w-full" />
+                </div>
+            </div>
+
+            <p class="italic text-gray-600 ">
+                – Empowering individuals and governments with a secure, decentralized land management system.
+            </p>
+            <p class="font-semibold text-gray-800 mt-2">
+                <span class="text-[#F78B02]">Focused on transparency, efficiency, and innovation</span>, DLOSUB
+                redefines how land ownership works.
+            </p>
+        </section>
+
+        <!-- our mission  end -->
+
+
+
+
+
+
+    </main>
+
+    <!-- FOOTER START  -->
+    <footer>
+        <div class="footer-col">
+            <div class="footer-col1">
+                <img src="./landing/assets/image/mainlogo.png" alt="Decentralized Land Ownership">
+                <div>
+                    Your Trusted Platform for Transparent and Secure Land Ownership. </div>
+            </div>
+            <!-- other page link  -->
+            <div class="footer-col2">
+                <h3>HELPFUL LINKS</h3>
+                <ul>
+                    <li><i class="fas fa-angle-right arrow-right"></i><a href="./index.html">
+                            Home</a></li>
+                    <li><i class="fas fa-angle-right arrow-right"></i><a href="./landing/about.html">About Us</a></li>
+                    <li><i class="fas fa-angle-right arrow-right"></i><a href="./landing/howItswork.html">How It Works
+                        </a>
+                    </li>
+                    <li><i class="fas fa-angle-right arrow-right"></i><a href="./landing/contact.html">Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- social media and mail -->
+            <div class="footer-col3">
+                <h3>GET IN TOUCH</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i><a href="">
+                            utsavwagle508@gmail.com</a></li>
+                    <li><i class="fas fa-envelope"></i><a href="">
+                            utsavwagle508@gmail.com</a></li>
+                    <li><i class="fas fa-envelope"></i><a href="">utsavwagle508@gmail.com
+                        </a></li>
+                    <li><i class="fas fa-user-tie"></i>
+                        <a href="#">Support Team : 10am-6pm</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-col4">
+                <h3>CONNECT WITH US</h3>
+                <ul>
+                    <li><a href="">Facebook <i class="fab fa-facebook"></i></a></li>
+                    <li><a href="">Twitter <i class="fab fa-twitter"></i></a></li>
+                    <li><a href="">Instagram <i class="fab fa-instagram"></i></a></li>
+                    <li><a href="">LinkedIn <i class="fab fa-linkedin"></i></a></li>
+                </ul>
+
+            </div>
+        </div>
+
+        <div class="copyright">
+            <span> Copyright © 2025 Decentralized Land Ownership System Using BlockChain
+            </span>
+        </div>
+
+    </footer>
+
+
+    <!-- FOOTER CONTAINER END  -->
+
+    <script src="./landing/assets/js/vanilla-tilt.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+        integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="./landing/assets/js/navbar.js"></script>
+
+
+</body>
+
+</html>

@@ -41,7 +41,7 @@ CREATE TABLE `admin` (
 --
 
 INSERT INTO `admin` (`AdminId`, `Name`, `Gmail`, `Number`, `Password`, `Address`) VALUES
-(5000, 'Utsab Wagle', 'utsabwagle508@gmail.com', '9869896545', '4feeceffc2757746da153da83ba405dd', 'Chitwan, Nepal');
+(5000, 'Utsab Wagle', 'utsabwagle508@gmail.com', '98*******5', '4feeceffc2757746da153da83ba405dd', 'Chitwan, Nepal');
 
 -- --------------------------------------------------------
 

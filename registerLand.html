@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DLOSUB | Register New Land</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+
+    <!-- Tailwind + Flowbite -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.6.6/flowbite.min.js"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- favicon  -->
+    <link rel="icon" type="image/png" href="./favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="./favicon/favicon.svg" />
+    <link rel="shortcut icon" href="./favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="MyWebSite" />
+    <link rel="manifest" href="./favicon/site.webmanifest" />
+    <!-- favicon end -->
+
+</head>
+
+<body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="fixed top-0 z-50 w-full bg-white border-b border-gray-200 shadow">
+        <!-- header  -->
+        <header>
+            <div class="bg-orange-500 text-white px-2 py-1 sm:px-4 sm:py-2">
+                <div
+                    class="max-w-screen-xl mx-auto flex items-center justify-between text-[8px] sm:text-xs md:text-sm font-semibold space-x-3 sm:space-x-6 overflow-x-auto whitespace-nowrap">
+                    <!-- Location -->
+                    <div class="flex items-center space-x-1 sm:space-x-2 shrink-0">
+                        <i class="fas fa-map-marker-alt text-[8px] sm:text-xs md:text-sm"></i>
+                        <span class="text-[8px] sm:text-xs md:text-sm">Bharatpur-11, U-TEC Chowk, Chitwan</span>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="flex items-center space-x-1 sm:space-x-2 shrink-0">
+                        <i class="fas fa-phone-alt text-[8px] sm:text-xs md:text-sm"></i>
+                        <span class="text-[8px] sm:text-xs md:text-sm">9869896545</span>
+                    </div>
+
+                    <!-- Time -->
+                    <div class="flex items-center space-x-1 sm:space-x-2 shrink-0">
+                        <i class="fas fa-clock text-[8px] sm:text-xs md:text-sm"></i>
+                        <span class="text-[8px] sm:text-xs md:text-sm">Sun-Fri: 5:00 AM - 9:00 PM</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex justify-between items-center px-4 py-3">
+            <div class="flex items-center gap-2">
+                <!-- Toggle sidebar button -->
+                <button data-drawer-target="sidebar" data-drawer-toggle="sidebar" aria-controls="sidebar" type="button"
+                    class="inline-flex items-center p-2 text-gray-600 rounded-lg sm:hidden hover:bg-gray-200 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <!-- Logo -->
+                <img src="./landing/assets/image/mainlogo.png" alt="Logo" class="h-9 md:h-12" />
+            </div>
+
+            <div class="relative">
+                <!-- User Image Button -->
+                <button id="user-menu-button" data-dropdown-toggle="user-dropdown" data-dropdown-placement="bottom-end"
+                    class="flex items-center space-x-2 focus:outline-none">
+                    <img src="./landing/assets/image/isha1.jpeg" class="w-10 h-10 md:w-12 md:h-12 rounded-full"
+                        alt="User" />
+                </button>
+
+                <!-- Dropdown Content -->
+                <div id="user-dropdown"
+                    class="z-50 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-64 dark:bg-gray-800 dark:divide-gray-700 absolute right-0 mt-2">
+                    <div class="px-4 py-3 text-sm text-gray-900 dark:text-white">
+                        <div class="font-medium truncate">Isha Kandel</div>
+                        <div class="text-sm text-gray-500 dark:text-gray-400">
+                            ishachttri@gmail.com
+                        </div>
+                    </div>
+
+                    <div class="px-4 py-3">
+                        <p class="text-sm text-gray-700 dark:text-gray-300">Address:</p>
+                        <p class="text-sm font-medium text-gray-900 dark:text-white">
+                            Gaidakot, Nepal
+                        </p>
+                    </div>
+
+                    <ul class="py-1 text-sm text-gray-700 dark:text-gray-200">
+                        <li>
+                            <a href="./dashboard.html"
+                                class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white">Profile</a>
+                        </li>
+                        <li>
+                            <a href="#"
+                                class="logoutBtn block px-4 py-2 text-red-600 hover:bg-red-100 dark:hover:bg-red-600 dark:text-red-400 dark:hover:text-white">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside id="sidebar"
+        class="fixed top-4 left-0 z-40 w-64 h-screen pt-28 transition-transform -translate-x-full sm:translate-x-0 bg-[#F78B02] bg-orange-500 bg-[#000000ba] text-white"
+        aria-label="Sidebar">
+        <div class="h-full px-3 pb-4 overflow-y-auto">
+            <ul class="space-y-2 text-sm font-medium">
+                <li>
+                    <a href="./dashboard.html" class="flex items-center p-2 rounded-lghover:bg-orange-700">
+                        <i class="fas fa-gauge-high text-xl text-white"></i>
+                        <span class="ml-3">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./registerLand.html"
+                        class="flex items-center p-2 rounded-lg bg-orange-700 hover:bg-orange-700">
+                        <i class="fas fa-map-marker-alt text-xl text-white"></i>
+                        <span class="ml-3">Register Land</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./verifyLandOwnership.html" class="flex items-center p-2 rounded-lg hover:bg-orange-700">
+                        <i class="fas fa-check-circle text-xl text-white"></i>
+                        <span class="ml-3">Verify Ownership</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./myLands.html" class="flex items-center p-2 rounded-lg hover:bg-orange-700">
+                        <i class="fas fa-home text-xl text-white"></i>
+                        <span class="ml-3">My Lands</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./putLandForSell.html" class="flex items-center p-2 rounded-lg hover:bg-orange-700">
+                        <i class="fas fa-tag text-xl text-white"></i>
+                        <span class="ml-3">Put Land For Sale</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="./exploreAllLands.html" class="flex items-center p-2 rounded-lg hover:bg-orange-700">
+                        <i class="fas fa-hand-holding-usd  text-xl text-white"></i>
+                        <span class="ml-3">Land For Sell</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="./requestLandTransfer.html" class="flex items-center p-2 rounded-lg hover:bg-orange-700">
+                        <i class="fas fa-exchange-alt text-xl text-white"></i>
+                        <span class="ml-3">Request Transfer</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="./approveTransfer.html" class="flex items-center p-2 rounded-lg hover:bg-orange-700">
+                        <i class="fas fa-thumbs-up text-xl text-white"></i>
+                        <span class="ml-3">Approve Transfers</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="./ownershipHistory.html" class="flex items-center p-2 rounded-lg hover:bg-orange-700">
+                        <i class="fas fa-history text-xl text-white"></i>
+                        <span class="ml-3">Ownership History</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="logoutBtn flex items-center p-2 rounded-lg hover:bg-orange-700">
+                        <i class="fas fa-sign-out-alt text-xl text-white"></i>
+                        <span class="ml-3 text-white">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="pt-28 sm:ml-64 px-4">
+        <div class="container mx-auto py-10 px-4 max-w-5xl">
+            <!-- Section Header -->
+            <div
+                class="text-center mb-10 px-4 py-6 bg-orange-50 border-l-8 border-orange-500 shadow-md rounded-lg max-w-3xl mx-auto">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <svg class="w-10 h-10 text-orange-500" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 0C5.372 0 0 5.373 0 12c0 5.305 3.438 9.8 8.207 11.387.6.112.793-.26.793-.577 0-.285-.01-1.04-.015-2.04-3.338.727-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.744.083-.729.083-.729 1.205.085 1.838 1.237 1.838 1.237 1.07 1.834 2.808 1.304 3.492.997.107-.775.418-1.305.76-1.605-2.665-.305-5.467-1.334-5.467-5.933 0-1.31.467-2.38 1.235-3.22-.124-.303-.535-1.525.117-3.176 0 0 1.008-.322 3.3 1.23a11.46 11.46 0 0 1 3.005-.403c1.02.004 2.047.137 3.005.403 2.29-1.552 3.297-1.23 3.297-1.23.653 1.651.242 2.873.12 3.176.77.84 1.234 1.91 1.234 3.22 0 4.61-2.806 5.625-5.48 5.92.43.37.812 1.102.812 2.222 0 1.604-.014 2.898-.014 3.293 0 .32.192.694.8.576C20.565 21.796 24 17.302 24 12c0-6.627-5.373-12-12-12z" />
+                    </svg>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-orange-600 leading-snug">
+                        Add New Land Records to the Blockchain
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Connect Wallet -->
+            <div class="text-center mb-10">
+                <button id="connectWallet"
+                    class="bg-orange-500 text-white px-6 py-2 rounded-lg shadow-lg hover:bg-orange-600 transition duration-300">
+                    Connect Wallet
+                </button>
+                <div id="walletAddress"
+                    class="mt-4 inline-block bg-gray-100 text-gray-700 text-sm rounded px-4 py-2 shadow-inner max-w-full break-words border border-gray-300">
+                    <!-- Wallet address will appear here -->
+                </div>
+            </div>
+
+            <!-- Register Land -->
+            <div class="bg-white shadow-xl rounded-2xl p-6 sm:p-10 mb-10 border border-gray-100">
+                <h2 class="text-xl sm:text-2xl font-semibold mb-6 text-gray-700 border-b pb-2">
+                    Register Land
+                </h2>
+                <form id="registerForm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <input type="text" id="plotNumber" placeholder="Plot Number"
+                            class="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
+                            required />
+                        <input type="text" id="area" placeholder="Area"
+                            class="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
+                            required />
+                        <input type="text" id="district" placeholder="District"
+                            class="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
+                            required />
+                        <input type="text" id="city" placeholder="City"
+                            class="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
+                            required />
+                        <input type="text" id="state" placeholder="State"
+                            class="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
+                            required />
+                        <input type="number" id="areaSqYd" placeholder="Area (Sq Yd)"
+                            class="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
+                            autocomplete="address-line2" required />
+                    </div>
+
+
+                    <div class="text-right mt-8">
+                        <button type="submit"
+                            class="text-black font-medium border-2 border-orange-500 px-6 py-3 rounded-lg shadow-md hover:bg-orange-500 transition duration-300 hover:text-white">
+                            Register Land
+                        </button>
+                    </div>
+                </form>
+
+                <!-- error popup / sucess popup -->
+                <div id="error">
+
+                </div>
+            </div>
+        </div>
+
+        <!--  White Bitcoin Watermarks -->
+        <div class="absolute inset-0 pointer-events-none z-0">
+            <!-- Top Left -->
+            <svg class="absolute top-[23rem] left-[22rem] w-16 h-16 opacity-20" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 64 64" fill="none">
+                <path
+                    d="M63.04 39.741c-4.274 17.143-21.638 27.575-38.783 23.301C7.12 58.768-3.313 41.404.962 24.262 5.234 7.117 22.597-3.317 39.737.957c17.144 4.274 27.576 21.64 23.302 38.784z"
+                    fill="#f7931a" />
+                <path
+                    d="M46.11 27.441c.636-4.258-2.606-6.547-7.039-8.074l1.438-5.768-3.512-.875-1.4 5.616c-.922-.23-1.87-.447-2.812-.662l1.41-5.653-3.509-.875-1.439 5.766c-.764-.174-1.514-.346-2.242-.527l.004-.018-4.842-1.209-.934 3.75s2.605.597 2.55.634c1.422.355 1.68 1.296 1.636 2.042l-1.638 6.571c.098.025.225.061.365.117l-.37-.092-2.297 9.205c-.174.432-.615 1.08-1.609.834.035.051-2.552-.637-2.552-.637l-1.743 4.02 4.57 1.139c.85.213 1.683.436 2.502.646l-1.453 5.835 3.507.875 1.44-5.772c.957.26 1.887.5 2.797.726L27.504 50.8l3.511.875 1.453-5.823c5.987 1.133 10.49.676 12.383-4.738 1.527-4.36-.075-6.875-3.225-8.516 2.294-.531 4.022-2.04 4.483-5.157zM38.087 38.69c-1.086 4.36-8.426 2.004-10.807 1.412l1.928-7.729c2.38.594 10.011 1.77 8.88 6.317zm1.085-11.312c-.99 3.966-7.1 1.951-9.083 1.457l1.748-7.01c1.983.494 8.367 1.416 7.335 5.553z"
+                    fill="#ffffff" />
+            </svg>
+
+            <!-- Bottom Right -->
+            <svg class="absolute bottom-12 right-20 w-20 h-20 opacity-20 rotate-12" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 64 64" fill="none">
+                <path
+                    d="M63.04 39.741c-4.274 17.143-21.638 27.575-38.783 23.301C7.12 58.768-3.313 41.404.962 24.262 5.234 7.117 22.597-3.317 39.737.957c17.144 4.274 27.576 21.64 23.302 38.784z"
+                    fill="#f7931a" />
+                <path
+                    d="M46.11 27.441c.636-4.258-2.606-6.547-7.039-8.074l1.438-5.768-3.512-.875-1.4 5.616c-.922-.23-1.87-.447-2.812-.662l1.41-5.653-3.509-.875-1.439 5.766c-.764-.174-1.514-.346-2.242-.527l.004-.018-4.842-1.209-.934 3.75s2.605.597 2.55.634c1.422.355 1.68 1.296 1.636 2.042l-1.638 6.571c.098.025.225.061.365.117l-.37-.092-2.297 9.205c-.174.432-.615 1.08-1.609.834.035.051-2.552-.637-2.552-.637l-1.743 4.02 4.57 1.139c.85.213 1.683.436 2.502.646l-1.453 5.835 3.507.875 1.44-5.772c.957.26 1.887.5 2.797.726L27.504 50.8l3.511.875 1.453-5.823c5.987 1.133 10.49.676 12.383-4.738 1.527-4.36-.075-6.875-3.225-8.516 2.294-.531 4.022-2.04 4.483-5.157zM38.087 38.69c-1.086 4.36-8.426 2.004-10.807 1.412l1.928-7.729c2.38.594 10.011 1.77 8.88 6.317zm1.085-11.312c-.99 3.966-7.1 1.951-9.083 1.457l1.748-7.01c1.983.494 8.367 1.416 7.335 5.553z"
+                    fill="#ffffff" />
+            </svg>
+
+            <!-- Center Faint -->
+            <svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 opacity-20"
+                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+                <path
+                    d="M63.04 39.741c-4.274 17.143-21.638 27.575-38.783 23.301C7.12 58.768-3.313 41.404.962 24.262 5.234 7.117 22.597-3.317 39.737.957c17.144 4.274 27.576 21.64 23.302 38.784z"
+                    fill="#f7931a" />
+                <path
+                    d="M46.11 27.441c.636-4.258-2.606-6.547-7.039-8.074l1.438-5.768-3.512-.875-1.4 5.616c-.922-.23-1.87-.447-2.812-.662l1.41-5.653-3.509-.875-1.439 5.766c-.764-.174-1.514-.346-2.242-.527l.004-.018-4.842-1.209-.934 3.75s2.605.597 2.55.634c1.422.355 1.68 1.296 1.636 2.042l-1.638 6.571c.098.025.225.061.365.117l-.37-.092-2.297 9.205c-.174.432-.615 1.08-1.609.834.035.051-2.552-.637-2.552-.637l-1.743 4.02 4.57 1.139c.85.213 1.683.436 2.502.646l-1.453 5.835 3.507.875 1.44-5.772c.957.26 1.887.5 2.797.726L27.504 50.8l3.511.875 1.453-5.823c5.987 1.133 10.49.676 12.383-4.738 1.527-4.36-.075-6.875-3.225-8.516 2.294-.531 4.022-2.04 4.483-5.157zM38.087 38.69c-1.086 4.36-8.426 2.004-10.807 1.412l1.928-7.729c2.38.594 10.011 1.77 8.88 6.317zm1.085-11.312c-.99 3.966-7.1 1.951-9.083 1.457l1.748-7.01c1.983.494 8.367 1.416 7.335 5.553z"
+                    fill="#ffffff" />
+            </svg>
+        </div>
+        <!--  White Bitcoin Watermarks end -->
+    </main>
+
+    <script type="module" src="./web3/registerLand.js"></script>
+    <script src="./authentication.js"></script>
+
+</body>
+
+</html>

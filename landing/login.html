@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Decentralized Land Ownership System</title>
+
+    <link rel="stylesheet" href="./assets/style/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@3"></script> -->
+
+    <!-- favicon  -->
+    <link rel="icon" type="image/png" href="../favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg" />
+    <link rel="shortcut icon" href="../favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="MyWebSite" />
+    <link rel="manifest" href="../favicon/site.webmanifest" />
+    <!-- favicon end -->
+
+
+</head>
+
+<body>
+
+    <!-- HEADER CONTAINER  -->
+    <header>
+        <div class="header-info">
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Bharatpur-11, U-TEC Chowk , Chitwan</span>
+            </div>
+            <div class="phone">
+                <i class="fas fa-phone"></i>
+                <span> <a href="tel:+977-9865252767">9869896545 </a></span>
+            </div>
+            <div class="opening-hours">
+                <i class="fas fa-clock bx-x"></i>
+                <span>Sun-Fri: 5:00 AM - 9:00 PM</span>
+            </div>
+        </div>
+    </header>
+    <!-- HEADER CONTAINER  END -->
+
+    <!-- NAVBAR CONTAINER  -->
+    <nav>
+        <div class="navbar">
+            <div class="logo">
+                <img src="./assets/image/mainlogo.png" alt="Decentralized Land Ownership">
+            </div>
+
+            <div class="nav-links">
+
+                <ul>
+                    <li><a href="./howItswork.html">How It Works </a></li>
+                    <li><a class="hov-line" href="../index.html">Home</a></li>
+                    <li><a class="hov-line" href="./about.html">About us</a></li>
+                    <li class="active"><a class="hov-line" href="./contact.html">Contact Us</a></li>
+
+                    <li><a href="./login.html">Log in</a></li>
+
+                </ul>
+            </div>
+            <div class="toggle_btn">
+                <i class="fa-solid fa-bars "></i>
+            </div>
+
+
+        </div>
+
+
+        <!--  MEDIA QUERY DROPDOWN -->
+        <div class="dropdown_menu ">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./howItswork.html">How It Works</a></li>
+
+            <li><a href="./contact.html">Contact Us</a></li>
+            <a href="./login.html " class="action-btn">Log In</a>
+        </div>
+        <!--  MEDIA QUERY DROPDOWN END-->
+
+    </nav>
+    <!-- NAVBAR  CONTAINER END -->
+
+    <main class="bg-[#FBF9FA]">
+
+        <div class="login-container">
+            <div class="flex md:items-center justify-center min-h-screen bg-gray-300">
+                <div class="w-full max-w-xl">
+                    <div class="md:bg-white md:shadow-md rounded-lg px-8 py-8">
+                        <img src="./assets/image/mainlogo.png" alt="" class="invisible sm:visible" />
+
+                        <div class="text-center my-8">
+                            <h1 class="text-4xl font-bold text-black py-2"> USER LOGIN</h1>
+                            <h2 class="text-2xl font-bold text-orange-500">
+                                Welcome <span class="text-black">Back</span>
+                            </h2>
+                        </div>
+                        <!-- USER FORM -->
+                        <form id="loginForm" method="POST">
+                            <div class="mb-4">
+                                <label for="username" class="block mb-2 text-sm md:text-lg font-medium text-black">User
+                                    ID</label>
+                                <input id="username" type="text" name="id"
+                                    class="w-full px-3 py-2 placeholder-gray-500 border border-gray-300 rounded"
+                                    placeholder="User ID" required />
+                            </div>
+                            <div class="mb-6">
+                                <label for="password"
+                                    class="block mb-2 text-sm md:text-lg font-medium text-black">Password</label>
+                                <input id="passwordInput" type="password" name="password"
+                                    class="w-full px-3 py-2 placeholder-gray-500 border border-gray-300 rounded"
+                                    placeholder="Password" required />
+                                <div class="m-2">
+                                    <input type="checkbox" id="showPasswordToggle"
+                                        onchange="togglePasswordVisibility()" />
+                                    <label for="showPasswordToggle">Show Password</label>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between mb-6">
+                                <a href="./registration/memberforgot.php"
+                                    class="text-black md:text-lg hover:text-orange-500">Forgot
+                                    Password?</a>
+                                <button type="submit"
+                                    class="bg-gray-200 text-black font-bold py-2 px-4 rounded md:text-lg hover:text-white hover:bg-black">Sign
+                                    In</button>
+                            </div>
+                        </form>
+
+                        <!-- USER FORM  END-->
+
+                        <div class="text-center text-black md:text-lg">
+                            Admin
+                            <a href="./adminLogin.html" target="_blank" class="text-orange-500 font-bold ">Login
+                                Here</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- LOGIN CONTAINER END  -->
+        <div id="errorPopup" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden">
+            <div class="bg-white p-8 rounded-lg shadow-lg w-96 max-w-full mx-auto text-center">
+                <h2 class="text-2xl font-semibold text-red-600 mb-4">Login Error</h2>
+                <p id="popupMessage" class="text-gray-800 mb-6">Incorrect password or ID.</p>
+                <div class="flex justify-center space-x-4">
+                    <button onclick="retryLogin()"
+                        class="bg-green-500 text-white px-6 py-2 rounded-lg shadow hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-400">
+                        Retry
+                    </button>
+                    <button onclick="closePopup()"
+                        class="bg-red-500 text-white px-6 py-2 rounded-lg shadow hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!--  White Bitcoin Watermarks -->
+        <div class="absolute inset-0 pointer-events-none z-0">
+            <!-- Top Left -->
+            <svg class="absolute top-[23rem] left-[22rem] w-16 h-16 opacity-20" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 64 64" fill="none">
+                <path
+                    d="M63.04 39.741c-4.274 17.143-21.638 27.575-38.783 23.301C7.12 58.768-3.313 41.404.962 24.262 5.234 7.117 22.597-3.317 39.737.957c17.144 4.274 27.576 21.64 23.302 38.784z"
+                    fill="#f7931a" />
+                <path
+                    d="M46.11 27.441c.636-4.258-2.606-6.547-7.039-8.074l1.438-5.768-3.512-.875-1.4 5.616c-.922-.23-1.87-.447-2.812-.662l1.41-5.653-3.509-.875-1.439 5.766c-.764-.174-1.514-.346-2.242-.527l.004-.018-4.842-1.209-.934 3.75s2.605.597 2.55.634c1.422.355 1.68 1.296 1.636 2.042l-1.638 6.571c.098.025.225.061.365.117l-.37-.092-2.297 9.205c-.174.432-.615 1.08-1.609.834.035.051-2.552-.637-2.552-.637l-1.743 4.02 4.57 1.139c.85.213 1.683.436 2.502.646l-1.453 5.835 3.507.875 1.44-5.772c.957.26 1.887.5 2.797.726L27.504 50.8l3.511.875 1.453-5.823c5.987 1.133 10.49.676 12.383-4.738 1.527-4.36-.075-6.875-3.225-8.516 2.294-.531 4.022-2.04 4.483-5.157zM38.087 38.69c-1.086 4.36-8.426 2.004-10.807 1.412l1.928-7.729c2.38.594 10.011 1.77 8.88 6.317zm1.085-11.312c-.99 3.966-7.1 1.951-9.083 1.457l1.748-7.01c1.983.494 8.367 1.416 7.335 5.553z"
+                    fill="#ffffff" />
+            </svg>
+
+
+            <svg class="absolute top-[38rem] left-[12rem] w-24 h-24 opacity-20" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 64 64" fill="none">
+                <path
+                    d="M63.04 39.741c-4.274 17.143-21.638 27.575-38.783 23.301C7.12 58.768-3.313 41.404.962 24.262 5.234 7.117 22.597-3.317 39.737.957c17.144 4.274 27.576 21.64 23.302 38.784z"
+                    fill="#f7931a" />
+                <path
+                    d="M46.11 27.441c.636-4.258-2.606-6.547-7.039-8.074l1.438-5.768-3.512-.875-1.4 5.616c-.922-.23-1.87-.447-2.812-.662l1.41-5.653-3.509-.875-1.439 5.766c-.764-.174-1.514-.346-2.242-.527l.004-.018-4.842-1.209-.934 3.75s2.605.597 2.55.634c1.422.355 1.68 1.296 1.636 2.042l-1.638 6.571c.098.025.225.061.365.117l-.37-.092-2.297 9.205c-.174.432-.615 1.08-1.609.834.035.051-2.552-.637-2.552-.637l-1.743 4.02 4.57 1.139c.85.213 1.683.436 2.502.646l-1.453 5.835 3.507.875 1.44-5.772c.957.26 1.887.5 2.797.726L27.504 50.8l3.511.875 1.453-5.823c5.987 1.133 10.49.676 12.383-4.738 1.527-4.36-.075-6.875-3.225-8.516 2.294-.531 4.022-2.04 4.483-5.157zM38.087 38.69c-1.086 4.36-8.426 2.004-10.807 1.412l1.928-7.729c2.38.594 10.011 1.77 8.88 6.317zm1.085-11.312c-.99 3.966-7.1 1.951-9.083 1.457l1.748-7.01c1.983.494 8.367 1.416 7.335 5.553z"
+                    fill="#ffffff" />
+            </svg>
+
+            <!-- Bottom Right -->
+            <svg class="absolute bottom-12 right-20 w-20 h-20 opacity-20 rotate-12" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 64 64" fill="none">
+                <path
+                    d="M63.04 39.741c-4.274 17.143-21.638 27.575-38.783 23.301C7.12 58.768-3.313 41.404.962 24.262 5.234 7.117 22.597-3.317 39.737.957c17.144 4.274 27.576 21.64 23.302 38.784z"
+                    fill="#f7931a" />
+                <path
+                    d="M46.11 27.441c.636-4.258-2.606-6.547-7.039-8.074l1.438-5.768-3.512-.875-1.4 5.616c-.922-.23-1.87-.447-2.812-.662l1.41-5.653-3.509-.875-1.439 5.766c-.764-.174-1.514-.346-2.242-.527l.004-.018-4.842-1.209-.934 3.75s2.605.597 2.55.634c1.422.355 1.68 1.296 1.636 2.042l-1.638 6.571c.098.025.225.061.365.117l-.37-.092-2.297 9.205c-.174.432-.615 1.08-1.609.834.035.051-2.552-.637-2.552-.637l-1.743 4.02 4.57 1.139c.85.213 1.683.436 2.502.646l-1.453 5.835 3.507.875 1.44-5.772c.957.26 1.887.5 2.797.726L27.504 50.8l3.511.875 1.453-5.823c5.987 1.133 10.49.676 12.383-4.738 1.527-4.36-.075-6.875-3.225-8.516 2.294-.531 4.022-2.04 4.483-5.157zM38.087 38.69c-1.086 4.36-8.426 2.004-10.807 1.412l1.928-7.729c2.38.594 10.011 1.77 8.88 6.317zm1.085-11.312c-.99 3.966-7.1 1.951-9.083 1.457l1.748-7.01c1.983.494 8.367 1.416 7.335 5.553z"
+                    fill="#ffffff" />
+            </svg>
+
+            <svg class="absolute bottom-[15rem] right-40 w-24 h-24 opacity-20" xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 64 64" fill="none">
+                <path
+                    d="M63.04 39.741c-4.274 17.143-21.638 27.575-38.783 23.301C7.12 58.768-3.313 41.404.962 24.262 5.234 7.117 22.597-3.317 39.737.957c17.144 4.274 27.576 21.64 23.302 38.784z"
+                    fill="#f7931a" />
+                <path
+                    d="M46.11 27.441c.636-4.258-2.606-6.547-7.039-8.074l1.438-5.768-3.512-.875-1.4 5.616c-.922-.23-1.87-.447-2.812-.662l1.41-5.653-3.509-.875-1.439 5.766c-.764-.174-1.514-.346-2.242-.527l.004-.018-4.842-1.209-.934 3.75s2.605.597 2.55.634c1.422.355 1.68 1.296 1.636 2.042l-1.638 6.571c.098.025.225.061.365.117l-.37-.092-2.297 9.205c-.174.432-.615 1.08-1.609.834.035.051-2.552-.637-2.552-.637l-1.743 4.02 4.57 1.139c.85.213 1.683.436 2.502.646l-1.453 5.835 3.507.875 1.44-5.772c.957.26 1.887.5 2.797.726L27.504 50.8l3.511.875 1.453-5.823c5.987 1.133 10.49.676 12.383-4.738 1.527-4.36-.075-6.875-3.225-8.516 2.294-.531 4.022-2.04 4.483-5.157zM38.087 38.69c-1.086 4.36-8.426 2.004-10.807 1.412l1.928-7.729c2.38.594 10.011 1.77 8.88 6.317zm1.085-11.312c-.99 3.966-7.1 1.951-9.083 1.457l1.748-7.01c1.983.494 8.367 1.416 7.335 5.553z"
+                    fill="#ffffff" />
+            </svg>
+
+            <!-- Center Faint -->
+            <svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 opacity-30"
+                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+                <path
+                    d="M63.04 39.741c-4.274 17.143-21.638 27.575-38.783 23.301C7.12 58.768-3.313 41.404.962 24.262 5.234 7.117 22.597-3.317 39.737.957c17.144 4.274 27.576 21.64 23.302 38.784z"
+                    fill="#f7931a" />
+                <path
+                    d="M46.11 27.441c.636-4.258-2.606-6.547-7.039-8.074l1.438-5.768-3.512-.875-1.4 5.616c-.922-.23-1.87-.447-2.812-.662l1.41-5.653-3.509-.875-1.439 5.766c-.764-.174-1.514-.346-2.242-.527l.004-.018-4.842-1.209-.934 3.75s2.605.597 2.55.634c1.422.355 1.68 1.296 1.636 2.042l-1.638 6.571c.098.025.225.061.365.117l-.37-.092-2.297 9.205c-.174.432-.615 1.08-1.609.834.035.051-2.552-.637-2.552-.637l-1.743 4.02 4.57 1.139c.85.213 1.683.436 2.502.646l-1.453 5.835 3.507.875 1.44-5.772c.957.26 1.887.5 2.797.726L27.504 50.8l3.511.875 1.453-5.823c5.987 1.133 10.49.676 12.383-4.738 1.527-4.36-.075-6.875-3.225-8.516 2.294-.531 4.022-2.04 4.483-5.157zM38.087 38.69c-1.086 4.36-8.426 2.004-10.807 1.412l1.928-7.729c2.38.594 10.011 1.77 8.88 6.317zm1.085-11.312c-.99 3.966-7.1 1.951-9.083 1.457l1.748-7.01c1.983.494 8.367 1.416 7.335 5.553z"
+                    fill="#ffffff" />
+            </svg>
+        </div>
+        <!--  White Bitcoin Watermarks end -->
+    </main>
+
+    <!-- FOOTER START  -->
+    <footer>
+        <div class="footer-col">
+            <div class="footer-col1">
+                <img src="./assets/image/mainlogo.png" alt="Decentralized Land Ownership">
+                <div>
+                    Your Trusted Platform for Authentic Product Verification
+
+                </div>
+            </div>
+            <!-- other page link  -->
+            <div class="footer-col2">
+                <h3>HELPFUL LINKS</h3>
+                <ul>
+                    <li><i class="fas fa-angle-right arrow-right"></i><a href="../index.html">
+                            Home</a></li>
+                    <li><i class="fas fa-angle-right arrow-right"></i><a href="./about.html">About Us</a></li>
+                    <li><i class="fas fa-angle-right arrow-right"></i><a href="./howItswork.html">How It Works
+                        </a>
+                    </li>
+                    <li><i class="fas fa-angle-right arrow-right"></i><a href="./contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- social media and mail -->
+            <div class="footer-col3">
+                <h3>GET IN TOUCH</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i><a href="">
+                            utsavwagle508@gmail.com</a></li>
+                    <li><i class="fas fa-envelope"></i><a href="">
+                            utsavwagle508@gmail.com</a></li>
+                    <li><i class="fas fa-envelope"></i><a href="">utsavwagle508@gmail.com
+                        </a></li>
+                    <li><i class="fas fa-user-tie"></i>
+                        <a href="#">Support Team : 10am-6pm</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-col4">
+                <h3>CONNECT WITH US</h3>
+                <ul>
+                    <li><a href="">Facebook <i class="fab fa-facebook"></i></a></li>
+                    <li><a href="">Twitter <i class="fab fa-twitter"></i></a></li>
+                    <li><a href="">Instagram <i class="fab fa-instagram"></i></a></li>
+                    <li><a href="">LinkedIn <i class="fab fa-linkedin"></i></a></li>
+                </ul>
+
+            </div>
+        </div>
+
+        <div class="copyright">
+            <span> Copyright © 2025 Decentralized Land Ownership System Using BlockChain
+            </span>
+        </div>
+
+    </footer>
+    <!-- FOOTER CONTAINER END  -->
+    <script>
+        const loginForm = document.getElementById('loginForm');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(loginForm);
+            const data = {
+                id: formData.get('id'),
+                password: formData.get('password'),
+            };
+
+            try {
+                const response = await fetch('http://localhost:3000/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                });
+
+                const result = await response.json();
+                console.log('Login response:', result);
+
+                if (result.success) {
+                    localStorage.setItem('authToken', result.token);
+                    localStorage.setItem('userId', result.userId);
+                    window.location.href = '../dashboard.html';
+                } else {
+                    showPopup('Incorrect ID or password');
+                }
+            } catch (error) {
+                showPopup('Server error. Please try again later.');
+            }
+        });
+
+        function showPopup(message) {
+            const popup = document.getElementById('errorPopup');
+            const popupMessage = document.getElementById('popupMessage');
+            popupMessage.textContent = message;
+            popup.classList.remove('hidden');
+        }
+
+        function closePopup() {
+            const popup = document.getElementById('errorPopup');
+            popup.classList.add('hidden');
+        }
+
+        function retryLogin() {
+            closePopup();
+            document.getElementById('username').focus();
+            document.getElementById('passwordInput').value = '';
+
+        }
+
+
+    </script>
+
+
+
+    <script src="./assets/js/navbar.js"></script>
+
+
+</body>
+
+</html>

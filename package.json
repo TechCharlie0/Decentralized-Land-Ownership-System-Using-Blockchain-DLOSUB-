@@ -8,7 +8,7 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "Utsav Wagle",
+  "author": "isha Wagle",
   "license": "ISC",
   "description": "Decentralized Land Ownership System Using Blockchain",
   "devDependencies": {

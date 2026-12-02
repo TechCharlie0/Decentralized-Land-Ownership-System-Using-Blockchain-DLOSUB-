@@ -14,8 +14,10 @@ const jwtSecret = "your_secret_key";
 app.use(
     cors({
         origin: function (origin, callback) {
-            // Allow all localhost origins (regardless of the port)
-            if (origin && origin.startsWith("http://localhost")) {
+            // Allow localhost/127.0.0.1 on any port, plus same-origin page loads
+            // (top-level browser navigations do not send an Origin header).
+            const isLocal = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin || "");
+            if (!origin || isLocal) {
                 callback(null, true);
             } else {
                 callback(new Error("Not allowed by CORS"));

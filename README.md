@@ -265,7 +265,7 @@ Verified against a temporary local MariaDB 11.8 instance with [`dlosub.sql`](dlo
 | `POST /login` with missing fields | `400`, `UserId and password required` |
 | `GET /` | `200`, serves the frontend |
 
-CORS currently allows only `http://localhost:*` origins. Browser flows work; non-browser clients must send a localhost `Origin` header. Automated API integration tests are not yet included.
+CORS allows `http://localhost:*` and `http://127.0.0.1:*`, plus requests without an `Origin` header (top-level page loads). Foreign origins are rejected. Automated API integration tests are not yet included.
 
 ### Current Test Scope
 

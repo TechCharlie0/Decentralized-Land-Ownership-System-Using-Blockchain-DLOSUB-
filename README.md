@@ -187,8 +187,14 @@ After deployment, update the contract address/ABI in:
 
 ### 4) Configure Database (Auth Layer)
 
-Create a MySQL database named `dlosub` and import [`dlosub.sql`](dlosub.sql).  
-Configure credentials in [`server.js`](server.js) for your local environment before running.
+Create the `dlosub` database and import the schema:
+
+```bash
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS dlosub CHARACTER SET utf8mb4;"
+mysql -u root -p dlosub < dlosub.sql
+```
+
+Adjust the credentials in [`server.js`](server.js) if your local MySQL user is not `root` with an empty password. The seed accounts are development-only; replace their MD5 hashes before any real deployment.
 
 ### 5) Run the Application
 
@@ -196,8 +202,10 @@ Configure credentials in [`server.js`](server.js) for your local environment bef
 npm run dev
 ```
 
-- `server.js`: Express auth server (default `http://localhost:3000`)
+- `server.js`: Express auth server (default `http://localhost:3000`); requires MySQL to be running and `dlosub` imported
 - `lite-server`: static frontend (configured by `bs-config.json`)
+
+To run only the backend: `node server.js`.
 
 ---
 
@@ -215,13 +223,27 @@ npx truffle test --network development
 
 The test suite covers registration, duplicate detection, access control, transfer lifecycle, provenance history, and view functions.
 
+### Auth/API Smoke Test (Manual)
+
+Verified against a temporary local MariaDB 11.8 instance with [`dlosub.sql`](dlosub.sql) imported:
+
+| Request | Observed result |
+|---|---|
+| `POST /login` with a valid user | `200`, JWT + `userId` |
+| `POST /login/admin` with a valid admin | `200`, JWT + `adminID` |
+| `POST /login` with a wrong password | `401`, `Incorrect UserId or password` |
+| `POST /login` with missing fields | `400`, `UserId and password required` |
+| `GET /` | `200`, serves the frontend |
+
+CORS currently allows only `http://localhost:*` origins. Browser flows work; non-browser clients must send a localhost `Origin` header. Automated API integration tests are not yet included.
+
 ### Current Test Scope
 
 | Layer | Status | Notes |
 |---|---|---|
 | Solidity contract | **Present** | `test/LandRegistry.test.js` (9 passing locally) |
 | Frontend/UI | Not yet automated | Manual validation through browser flows |
-| API/auth | Not yet automated | Express/MySQL endpoints need integration tests |
+| API/auth | **Verified manually** | Valid/wrong/missing login cases tested; automated integration tests pending |
 | Security audit | Not yet performed | Slither/Mythril/formal review planned |
 
 ---

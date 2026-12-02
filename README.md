@@ -172,18 +172,19 @@ npm install
 
 ### 2) Start Local Blockchain
 
-Start Ganache on `127.0.0.1:7545` (matches [`truffle-config.js`](truffle-config.js)).
+```bash
+npm run chain
+```
+
+This starts Ganache on `127.0.0.1:7545` with **chain ID 1337**, **network ID 5777**, and deterministic accounts (matching [`truffle-config.js`](truffle-config.js)).
 
 ### 3) Compile & Deploy Contracts
 
 ```bash
-npx truffle compile
-npx truffle migrate --reset --network development
+npm run deploy
 ```
 
-After deployment, update the contract address/ABI in:
-- [`contract-config.js`](contract-config.js)
-- [`src/contract-config.js`](src/contract-config.js)
+This compiles, migrates, and regenerates both [`contract-config.js`](contract-config.js) and [`src/contract-config.js`](src/contract-config.js) from the build artifact. No manual address copying is needed. The deterministic local deployment address is `0xCfEB869F69431e42cdB54A4F4f105C19C080A601`.
 
 ### 4) Configure Database (Auth Layer)
 
@@ -207,6 +208,22 @@ npm run dev
 
 To run only the backend: `node server.js`.
 
+### 6) Connect MetaMask (Manual Step)
+
+MetaMask is a browser extension, so this part cannot be automated from the CLI. After Ganache and the app are running:
+
+1. Install the MetaMask browser extension.
+2. Add a network manually:
+   - Network name: `DLOSUB Local`
+   - RPC URL: `http://127.0.0.1:7545`
+   - Chain ID: `1337`
+   - Currency symbol: `ETH`
+3. In the Ganache terminal, copy the private key of one of the deterministic accounts.
+4. In MetaMask: **Import Account** -> paste the private key.
+5. Open `http://localhost:3000` and approve the connection request.
+
+If you restart Ganache, the chain resets: run `npm run deploy` again. If MetaMask reports a nonce mismatch, clear its activity data under **Settings -> Advanced -> Clear activity tab data**.
+
 ---
 
 ## Testing
@@ -222,6 +239,19 @@ npx truffle test --network development
 ```
 
 The test suite covers registration, duplicate detection, access control, transfer lifecycle, provenance history, and view functions.
+
+### Local Deployment Smoke Test
+
+```bash
+# terminal 1
+npm run chain
+
+# terminal 2
+npm run deploy
+npm run smoke
+```
+
+The smoke test registers a unique parcel through Web3, then reads it back with `verifyLand`. Observed result: contract `0xCfEB869F69431e42cdB54A4F4f105C19C080A601`, transaction confirmed, `gasUsed = 375624`.
 
 ### Auth/API Smoke Test (Manual)
 
@@ -242,6 +272,7 @@ CORS currently allows only `http://localhost:*` origins. Browser flows work; non
 | Layer | Status | Notes |
 |---|---|---|
 | Solidity contract | **Present** | `test/LandRegistry.test.js` (9 passing locally) |
+| Local deployment | **Verified** | `npm run deploy` + `npm run smoke` against Ganache |
 | Frontend/UI | Not yet automated | Manual validation through browser flows |
 | API/auth | **Verified manually** | Valid/wrong/missing login cases tested; automated integration tests pending |
 | Security audit | Not yet performed | Slither/Mythril/formal review planned |

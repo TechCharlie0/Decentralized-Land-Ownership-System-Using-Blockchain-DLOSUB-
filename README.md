@@ -224,6 +224,8 @@ MetaMask is a browser extension, so this part cannot be automated from the CLI. 
 
 If you restart Ganache, the chain resets: run `npm run deploy` again. If MetaMask reports a nonce mismatch, clear its activity data under **Settings -> Advanced -> Clear activity tab data**.
 
+**Troubleshooting wrong network.** If the dashboard shows `Returned values aren't valid` or MetaMask reports `range ... exceeds limit of 10000`, MetaMask is still on another network (usually Ethereum Mainnet). Select **DLOSUB Local**; verify RPC `http://127.0.0.1:7545` and chain ID `1337`, and confirm the imported Ganache account shows 1000 ETH. If a network with chain ID 1337 already exists but points to a different RPC, edit or remove it and re-add. The connect buttons now attempt an automatic network switch when the chain is not 1337.
+
 ---
 
 ## Testing

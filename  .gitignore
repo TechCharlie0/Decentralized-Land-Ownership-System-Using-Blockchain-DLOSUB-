@@ -1,0 +1,38 @@
+# See http://help.github.com/items/ignore for a thorough explanation
+# of .gitignore files.
+
+# Document root
+/dist/
+/docs/
+
+# Dependencies
+node_modules/
+/pnpify/
+
+# Testing
+/.bundle/
+/.min/
+
+# Runtime storage
+/.pids
+/.pid
+/.env.local
+/.env.*.local
+
+# Production
+/build/
+
+# Misc
+.DS_Store
+/.vscode/*
+!.vscode/*
+.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Plop
+plopfile.d*

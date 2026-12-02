@@ -1,4 +1,5 @@
 import { contractABI, contractAddress } from "../contract-config.js";
+import { ensureDlosubNetwork } from "./connect.js";
 
 let web3;
 let contract;
@@ -18,6 +19,7 @@ connectButton.addEventListener("click", async () => {
     }
 
     try {
+        await ensureDlosubNetwork();
         web3 = new Web3(window.ethereum);
         accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
         contract = new web3.eth.Contract(contractABI, contractAddress);

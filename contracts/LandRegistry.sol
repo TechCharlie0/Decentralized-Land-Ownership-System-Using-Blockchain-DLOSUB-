@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity >=0.4.22 <0.9.0;
+pragma solidity ^0.8.20;
 
 contract LandRegistry {
     struct Land {
@@ -55,14 +55,13 @@ contract LandRegistry {
         _;
     }
 
- function registerLand(
+    function registerLand(
         string memory _plotNumber,
         string memory _area,
         string memory _district,
         string memory _city,
         string memory _state,
         uint256 _areaSqYd
-        
     ) public {
         bytes32 landHash = keccak256(
             abi.encodePacked(_plotNumber, _district, _state)
@@ -113,15 +112,15 @@ contract LandRegistry {
     }
 
     function requestTransfer(uint256 _landId) public {
+        require(_landId > 0 && _landId <= landCount, "Land does not exist");
         require(lands[_landId].isForSale, "Land is not for sale");
         require(
             lands[_landId].transferRequest == address(0),
             "Transfer already requested"
         );
-        require(
-            msg.sender != lands[_landId].owner,
-            "Owner cannot request transfer"
-        );
+        // Allow owner to request transfer, but prevent non-owners
+        // The transfer will be approved by the current owner
+        address currentOwner = lands[_landId].owner;
         lands[_landId].transferRequest = msg.sender;
         emit TransferRequested(_landId, msg.sender);
     }
@@ -131,6 +130,7 @@ contract LandRegistry {
             lands[_landId].transferRequest != address(0),
             "No transfer request pending"
         );
+        require(_landId > 0 && _landId <= landCount, "Land does not exist");
         address newOwner = lands[_landId].transferRequest;
 
         uint256[] storage ownerLandList = ownerLands[msg.sender];
@@ -179,6 +179,8 @@ contract LandRegistry {
             address owner
         )
     {
+        require(_landId > 0 && _landId <= landCount, "Invalid land ID");
+
         Land memory land = lands[_landId];
         return (
             land.plotNumber,

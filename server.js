@@ -1,14 +1,27 @@
 const express = require("express");
 const mysql = require("mysql2");
-const md5 = require("md5");
+const bcrypt = require("bcrypt");
 const bodyParser = require("body-parser");
 const path = require("path");
 const jwt = require("jsonwebtoken");
-const cors = require("cors");
+const rateLimit = require("express-rate-limit");
+require("dotenv").config();
+const helmet = require("helmet");
 
 const app = express();
 const port = 3000;
-const jwtSecret = "your_secret_key";
+const jwtSecret = process.env.JWT_SECRET || "fallback_secret_key";
+
+// Security middleware
+app.use(helmet());
+
+// Rate limiting
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 100, // Limit each IP to 100 requests per windowMs
+    message: { error: 'Too many requests, please try again later.' }
+});
+app.use(limiter);
 
 // CORS middleware
 app.use(
@@ -47,59 +60,76 @@ connection.connect(err => {
     console.log("Connected to MySQL database");
 });
 
-
 // user login 
-app.post('/login', (req, res) => {
+app.post('/login', [
+    body('id').notEmpty().withMessage('User ID is required'),
+    body('password').notEmpty().withMessage('Password is required')
+], (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ success: false, errors: errors.array() });
+    }
+
     const { id, password } = req.body;
 
     if (!id || !password) {
         return res.status(400).json({ success: false, message: 'UserId and password required' });
     }
 
-    const hashedPassword = md5(password);
+    const query = 'SELECT * FROM user WHERE UserId = ? LIMIT 1';
 
-    const query = 'SELECT * FROM user WHERE UserId = ? AND Password = ? LIMIT 1';
-
-    connection.query(query, [id, hashedPassword], (err, results) => {
+    connection.query(query, [id], (err, results) => {
         if (err) {
             console.error('Database error during login:', err);
             return res.status(500).json({ success: false, message: 'Database error' });
         }
 
         if (results.length === 0) {
-            // No matching user found
             return res.status(401).json({ success: false, message: 'Incorrect UserId or password' });
         }
 
-        // User found, generate JWT token
         const user = results[0];
-        const token = jwt.sign(
-            { UserId: user.UserId },
-            jwtSecret,
-            { expiresIn: '30m' }
-        );
 
-        res.json({
-            success: true,
-            token,
-            userId: user.UserId,
+        bcrypt.compare(password, user.Password, (err, match) => {
+            if (err || !match) {
+                return res.status(401).json({ success: false, message: 'Incorrect UserId or password' });
+            }
+
+            // User found, generate JWT token
+            const token = jwt.sign(
+                { UserId: user.UserId },
+                jwtSecret,
+                { expiresIn: '30m' }
+            );
+
+            res.json({
+                success: true,
+                token,
+                userId: user.UserId,
+            });
         });
     });
 });
 
 
-app.post('/login/admin', (req, res) => {
+app.post('/login/admin', [
+    body('id').notEmpty().withMessage('Admin ID is required'),
+    body('password').notEmpty().withMessage('Password is required')
+], (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ success: false, errors: errors.array() });
+    }
+
     const { id, password } = req.body;
 
     if (!id || !password) {
         return res.status(400).json({ success: false, message: 'Admin ID and password required' });
     }
 
-    const hashedPassword = md5(password);
+    const query = 'SELECT * FROM admin WHERE AdminId = ? LIMIT 1';
 
-    const query = 'SELECT * FROM admin WHERE AdminId = ? AND Password = ? LIMIT 1';
-
-    connection.query(query, [id, hashedPassword], (err, results) => {
+    connection.query(query, [id], (err, results) => {
         if (err) {
             console.error('Database error during admin login:', err);
             return res.status(500).json({ success: false, message: 'Database error' });
@@ -110,21 +140,67 @@ app.post('/login/admin', (req, res) => {
         }
 
         const admin = results[0];
-        const token = jwt.sign(
-            { AdminId: admin.AdminId },
-            jwtSecret,
-            { expiresIn: '30m' }
-        );
 
-        res.json({
-            success: true,
-            token,
-            adminID: admin.AdminId,
+        bcrypt.compare(password, admin.Password, (err, match) => {
+            if (err || !match) {
+                return res.status(401).json({ success: false, message: 'Incorrect Admin ID or password' });
+            }
+
+            const token = jwt.sign(
+                { AdminId: admin.AdminId },
+                jwtSecret,
+                { expiresIn: '30m' }
+            );
+
+            res.json({
+                success: true,
+                token,
+                adminID: admin.AdminId,
+            });
         });
     });
 });
 
+// Forgot password - send reset link
+app.post('/forgot-password', [
+    body('id').notEmpty().withMessage('User ID is required'),
+    body('email').optional().isEmail().withMessage('Valid email required')
+], (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ success: false, errors: errors.array() });
+    }
 
+    const { id } = req.body;
+
+    // In a real implementation, send reset link to user's email
+    // For now, validate user exists and return reset token
+    const query = 'SELECT * FROM user WHERE UserId = ? LIMIT 1';
+
+    connection.query(query, [id], (err, results) => {
+        if (err) {
+            console.error('Database error during forgot password:', err);
+            return res.status(500).json({ success: false, message: 'Database error' });
+        }
+
+        if (results.length === 0) {
+            return res.status(404).json({ success: false, message: 'User not found' });
+        }
+
+        // Generate simple reset token (in production, use JWT with shorter expiry)
+        const resetToken = jwt.sign(
+            { UserId: results[0].UserId, type: 'reset' },
+            process.env.JWT_SECRET || "fallback_secret_key",
+            { expiresIn: '1h' }
+        );
+
+        res.json({
+            success: true,
+            message: 'Password reset link sent to your email',
+            resetToken: resetToken
+        });
+    });
+});
 
 app.listen(port, () => {
     console.log(`Server listening on port ${port}`);

@@ -46,3 +46,77 @@ if (!token) {
 } else {
     console.log('Valid token found. Access granted.');
 }
+
+// Web3 integration for blockchain interactions
+function initWeb3() {
+    // Check if Web3 provider is available (MetaMask or injected provider)
+    if (typeof window.ethereum !== 'undefined') {
+        window.web3 = new Web3(window.ethereum);
+        console.log('Web3 initialized with MetaMask/injected provider');
+
+        // Request account access
+        window.ethereum.request({ method: 'eth_requestAccounts' })
+            .then(accounts => {
+                console.log('Connected accounts:', accounts);
+                const account = accounts[0];
+                localStorage.setItem('web3Account', account);
+
+                // Display account info
+                displayAccountInfo(account);
+            })
+            .catch(err => {
+                console.error('User denied account access or error:', err);
+                // Show notification that wallet connection is needed
+                showWalletNotification();
+            });
+
+        // Listen for account changes
+        window.ethereum.on('accountsChanged', (accounts) => {
+            console.log('Account changed:', accounts);
+            const account = accounts[0];
+            localStorage.setItem('web3Account', account);
+            displayAccountInfo(account);
+        });
+
+        // Listen for network changes
+        window.ethereum.on('networkChanged', (chainId) => {
+            console.log('Network changed:', chainId);
+        });
+    } else {
+        // No MetaMask - use HTTP provider fallback
+        console.log('No MetaMask detected, using fallback provider');
+        // You can configure a fallback here if needed
+        showWalletNotification();
+    }
+}
+
+function displayAccountInfo(account) {
+    // Update UI to show connected account
+    const accountElement = document.getElementById('connectedAccount');
+    if (accountElement) {
+        accountElement.textContent = `Account: ${account.slice(0, 6)}...${account.slice(-4)}`;
+        accountElement.classList.remove('hidden');
+    }
+}
+
+function showWalletNotification() {
+    // Show a subtle notification about connecting wallet
+    const notification = document.createElement('div');
+    notification.className = 'fixed top-4 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-4 py-2 rounded shadow shadow-blue-500 z-50';
+    notification.textContent = 'Connect MetaMask wallet for blockchain features';
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+        notification.remove();
+    }, 5000);
+}
+
+// Initialize Web3 on page load
+document.addEventListener('DOMContentLoaded', initWeb3);
+
+// Password visibility toggle
+function togglePasswordVisibility() {
+    const passwordInput = document.getElementById('passwordInput');
+    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+    passwordInput.setAttribute('type', type);
+}
